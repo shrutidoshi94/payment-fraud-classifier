@@ -23,8 +23,10 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 002 | XGBoost, amount and product | dev_2 | CPU | 0.7397 | 0.7702 | 0.1203 | 3.90% | 6.37 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_1 | CPU | 0.9996 | 0.9061 | 0.5745 | 26.69% | 119.59 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_2 | CPU | 0.9987 | 0.9319 | 0.6501 | 22.99% | 151.91 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
+| 006 | CatBoost, transaction and history features | dev_1 | CPU | 0.9100 | 0.8654 | 0.4927 | 25.85% | 87.15 s | [Notebook](notebooks/006_catboost_history.ipynb) |
+| 006 | CatBoost, transaction and history features | dev_2 | CPU | 0.9037 | 0.8975 | 0.5782 | 22.89% | 112.39 s | [Notebook](notebooks/006_catboost_history.ipynb) |
 
-LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. Compare a lower-capacity recipe before nominating a finalist.
+LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. The lean CatBoost run had a smaller fit gap and lower validation ROC-AUC on both folds. These runs used different tree budgets.
 
 ### Two-feature ensemble experiment
 

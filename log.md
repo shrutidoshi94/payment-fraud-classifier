@@ -27,6 +27,8 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Ran [a chronological stacking experiment](notebooks/010_basic_stacking.ipynb) on the two-feature models. The stack did not beat XGBoost on the first fold and was effectively tied with averaging on the second.
 
+- Executed the lean [CatBoost history run](notebooks/006_catboost_history.ipynb). It scored 0.8654 and 0.8975 ROC-AUC on the two folds.
+
 ### Next up
 
 - Compare tree models on the saved development splits before opening the holdout.
