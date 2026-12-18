@@ -1,0 +1,9 @@
+.DS_Store
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+.kaggle-cli/
+.env
+kaggle.json
+/ieee-fraud-detection-data/*.csv
+/artifacts/
