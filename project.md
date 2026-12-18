@@ -28,7 +28,7 @@ Work in the local payment-fraud-classifier checkout. Commit and push coherent ch
 
 - [x] Inspect CSV schemas and count the training labels.
 - [ ] **Baseline.** Verify and save the chronological splits, then fit logistic regression on amount and product code. Log ROC-AUC, average precision (the precision–recall summary used here), and fold prevalence. Fit a simple XGBoost model on the same inputs for comparison.
-- [ ] **EDA writeup.** Document missingness, identity join coverage, and how transaction volume, fraud prevalence, and feature distributions change across weeks. Include payment and fraud counts alongside rates.
+- [x] **EDA writeup.** Document missingness, identity join coverage, and how transaction volume, fraud prevalence, and feature distributions change across weeks. Include payment and fraud counts alongside rates.
 - [ ] **Feature engineering.** Add time features, frequency encodings, and historical card, address, and email aggregates one group at a time. Use training-only statistics and strictly earlier training transactions for lookback features. Compare against the stronger transaction-feature baseline on both development folds.
 - [ ] **Model comparison.** Reproduce the benchmark under the project protocol. Compare XGBoost, LightGBM, and CatBoost on the same folds and features. Use a seeded Optuna study per model with a logged trial or time budget. Tune against mean development ROC-AUC, then apply the existing fold and fit checks. Try averaging and stacking after standalone results are recorded.
 - [ ] **Evaluation.** On development predictions, test calibration with a reliability plot and Brier score. Compare review thresholds using explicit assumptions about missed-fraud and review costs, plus the 1% review-budget example. Freeze the recipe, calibration, and threshold before the final holdout. Report ranking, calibration, false positives and negatives, and performance by time window. If fitting a calibrator, use chronological out-of-fold scores inside the training period for each development fold.
@@ -39,7 +39,7 @@ Start each session at the first open milestone. Record completed work in [log.md
 
 ## Project structure
 
-Keep the exploratory work in the [existing EDA notebook](ieee-fraud-detection-data/test.ipynb). Every experiment run gets its own independently executable notebook under `notebooks/`, named with its run ID and a short description, such as `001_logistic_regression.ipynb`. A run can evaluate both development folds, with each fold logged separately. A rerun that verifies the same experiment uses the same notebook. A change to the experiment gets a new run ID and notebook.
+Use the [standalone EDA notebook](notebooks/000_exploratory_data_analysis.ipynb) for the verified writeup. Every experiment run gets its own independently executable notebook under `notebooks/`, named with its run ID and a short description, such as `001_logistic_regression.ipynb`. A run can evaluate both development folds, with each fold logged separately. A rerun that verifies the same experiment uses the same notebook. A change to the experiment gets a new run ID and notebook.
 
 Each run notebook must:
 

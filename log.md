@@ -18,11 +18,12 @@ The project is preparing its first baseline and setting up chronological splits.
 
 - Installed Kaggle CLI 2.2.5 with uv and verified that `uv tool run --offline kaggle competitions files ieee-fraud-detection` lists all five competition files.
 
+- Executed [the standalone EDA notebook](notebooks/000_exploratory_data_analysis.ipynb) from a fresh kernel with Jupyter nbconvert. Dataset checks passed and the notebook saved three charts with written findings.
+
 ### Next up
 
 - Save the benchmark holdout transaction IDs and chronological development folds. Verify the transaction IDs and time boundaries before fitting.
 - Train logistic regression on amount and product code. Record training and validation ROC-AUC and average precision for the first fold, then repeat on the second fold.
-- After the baseline, complete the missingness, amount, time drift, and identity coverage writeup in [the EDA notebook](ieee-fraud-detection-data/test.ipynb).
 
 ## Training runs
 
