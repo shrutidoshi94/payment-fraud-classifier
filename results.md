@@ -26,6 +26,17 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 
 LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. Compare a lower-capacity recipe before nominating a finalist.
 
+### Two-feature ensemble experiment
+
+[Notebook 010](notebooks/010_basic_stacking.ipynb) retrains the first-stage models inside each chronological fold. The stack did not improve on standalone XGBoost in the first fold, and its second-fold gain over averaging was 0.000017 ROC-AUC. Keep the standalone approach for this feature set.
+
+| Method | dev_1 ROC-AUC | dev_2 ROC-AUC |
+|---|---:|---:|
+| Logistic regression | 0.72520 | 0.76432 |
+| XGBoost | 0.73832 | 0.77023 |
+| Average | 0.73609 | 0.77330 |
+| Stack | 0.73644 | 0.77332 |
+
 ## Final holdout
 
 Pending. Record the holdout ID set, frozen challenger, reproduced benchmark, unrounded ROC-AUC difference, average precision, and recall at the 1% review budget. Label any later runs on the same holdout exploratory.

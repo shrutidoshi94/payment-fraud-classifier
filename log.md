@@ -25,6 +25,8 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Executed two-feature XGBoost and the 700-tree LightGBM history run on both chronological folds. LightGBM reached 0.9061 and 0.9319 ROC-AUC, with a fit gap above the review threshold on both.
 
+- Ran [a chronological stacking experiment](notebooks/010_basic_stacking.ipynb) on the two-feature models. The stack did not beat XGBoost on the first fold and was effectively tied with averaging on the second.
+
 ### Next up
 
 - Compare tree models on the saved development splits before opening the holdout.
