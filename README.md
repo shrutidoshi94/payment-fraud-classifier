@@ -8,6 +8,7 @@ This project explores whether transaction, device, and payment-history signals c
 |---|---|
 | [Exploratory data analysis](notebooks/000_exploratory_data_analysis.ipynb) | Executed checks and charts for transaction volume, fraud prevalence, payment amount, identity coverage, and missingness |
 | [Logistic regression baseline](notebooks/001_logistic_regression.ipynb) | Executed baseline with two chronological folds and precision–recall curves |
+| [LightGBM history experiment](notebooks/005_lightgbm_history.ipynb) | Executed development comparison with training-only history features |
 | [Results](results.md) | Verified scores, evaluation splits, and links to each run |
 | [Project plan](project.md) | Model roadmap, leakage rules, and final evaluation protocol |
 | [Progress log](log.md) | Completed work and the next open milestone |

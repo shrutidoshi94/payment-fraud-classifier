@@ -9,7 +9,7 @@
 | Predict non-fraud for every payment | All 590,540 labeled payments | — | 96.50% | 0% | Calculated from label counts |
 | Supplied XGBoost benchmark | Notebook's local 75/25 split | 0.9472 | — | — | Reported by notebook, reproduction pending |
 
-Success requires unrounded ROC-AUC above **0.9472** on the benchmark holdout.
+Success requires unrounded ROC-AUC above **0.9472** on the benchmark holdout. The supplied notebook uses its final quarter for early stopping and fits some features across batches. Our own final-quarter labels are reserved for one evaluation after model selection.
 
 ## Development runs
 
@@ -19,6 +19,12 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 |---|---|---|---|---:|---:|---:|---:|---|---|
 | 001 | Logistic regression, amount and product | dev_1 | CPU | 0.7021 | 0.7252 | 0.0901 | 3.52% | 1.13 s | [Notebook](notebooks/001_logistic_regression.ipynb) |
 | 001 | Logistic regression, amount and product | dev_2 | CPU | 0.7055 | 0.7643 | 0.1292 | 4.58% | 1.25 s | [Notebook](notebooks/001_logistic_regression.ipynb) |
+| 002 | XGBoost, amount and product | dev_1 | CPU | 0.7401 | 0.7383 | 0.0951 | 4.13% | 15.06 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
+| 002 | XGBoost, amount and product | dev_2 | CPU | 0.7397 | 0.7702 | 0.1203 | 3.90% | 6.37 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
+| 005 | LightGBM, transaction and history features | dev_1 | CPU | 0.9996 | 0.9061 | 0.5745 | 26.69% | 119.59 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
+| 005 | LightGBM, transaction and history features | dev_2 | CPU | 0.9987 | 0.9319 | 0.6501 | 22.99% | 151.91 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
+
+LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. Compare a lower-capacity recipe before nominating a finalist.
 
 ## Final holdout
 

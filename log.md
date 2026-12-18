@@ -4,7 +4,7 @@
 
 ## Current status
 
-The chronological splits and logistic regression baseline are verified. Tree-model comparisons are next. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The chronological splits and logistic regression baseline are verified. Tree-model comparisons are underway. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
 
 ## December 18, 2026
 
@@ -22,6 +22,8 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Verified the exact benchmark final-quarter split (442,905 training rows and 147,635 holdout rows) and both chronological development folds.
 - Executed the [logistic regression baseline](notebooks/001_logistic_regression.ipynb) from a clean kernel. Validation ROC-AUC was 0.7252 and 0.7643 across the two folds.
+
+- Executed two-feature XGBoost and the 700-tree LightGBM history run on both chronological folds. LightGBM reached 0.9061 and 0.9319 ROC-AUC, with a fit gap above the review threshold on both.
 
 ### Next up
 
