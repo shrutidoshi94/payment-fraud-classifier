@@ -27,7 +27,7 @@ Work in the local payment-fraud-classifier checkout. Commit and push coherent ch
 ## Portfolio milestones
 
 - [x] Inspect CSV schemas and count the training labels.
-- [ ] **Baseline.** Verify and save the chronological splits, then fit logistic regression on amount and product code. Log ROC-AUC, average precision (the precision–recall summary used here), and fold prevalence. Fit a simple XGBoost model on the same inputs for comparison.
+- [x] **Baseline.** Verify and save the chronological splits, then fit logistic regression on amount and product code. Log ROC-AUC, average precision (the precision–recall summary used here), and fold prevalence. Fit a simple XGBoost model on the same inputs for comparison.
 - [x] **EDA writeup.** Document missingness, identity join coverage, and how transaction volume, fraud prevalence, and feature distributions change across weeks. Include payment and fraud counts alongside rates.
 - [ ] **Feature engineering.** Add time features, frequency encodings, and historical card, address, and email aggregates one group at a time. Use training-only statistics and strictly earlier training transactions for lookback features. Compare against the stronger transaction-feature baseline on both development folds.
 - [ ] **Model comparison.** Reproduce the benchmark under the project protocol. Compare XGBoost, LightGBM, and CatBoost on the same folds and features. Use a seeded Optuna study per model with a logged trial or time budget. Tune against mean development ROC-AUC, then apply the existing fold and fit checks. Try averaging and stacking after standalone results are recorded.

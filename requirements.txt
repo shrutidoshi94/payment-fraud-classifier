@@ -6,3 +6,7 @@ lightgbm
 catboost
 pytest
 ruff
+matplotlib
+notebook
+nbconvert
+optuna

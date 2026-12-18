@@ -4,7 +4,7 @@
 
 ## Current status
 
-The project is preparing its first baseline and setting up chronological splits. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The chronological splits and logistic regression baseline are verified. Tree-model comparisons are next. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
 
 ## December 18, 2026
 
@@ -20,13 +20,15 @@ The project is preparing its first baseline and setting up chronological splits.
 
 - Executed [the standalone EDA notebook](notebooks/000_exploratory_data_analysis.ipynb) from a fresh kernel with Jupyter nbconvert. Dataset checks passed and the notebook saved three charts with written findings.
 
+- Verified the exact benchmark final-quarter split (442,905 training rows and 147,635 holdout rows) and both chronological development folds.
+- Executed the [logistic regression baseline](notebooks/001_logistic_regression.ipynb) from a clean kernel. Validation ROC-AUC was 0.7252 and 0.7643 across the two folds.
+
 ### Next up
 
-- Save the benchmark holdout transaction IDs and chronological development folds. Verify the transaction IDs and time boundaries before fitting.
-- Train logistic regression on amount and product code. Record training and validation ROC-AUC and average precision for the first fold, then repeat on the second fold.
+- Compare tree models on the saved development splits before opening the holdout.
 
 ## Training runs
 
-The first run is pending. Record per-fold metrics and artifacts in [results.md](results.md).
+The logistic regression run is complete. Record per-fold metrics and artifacts in [results.md](results.md).
 
 Update this log after each work session. Use [project.md](project.md) for the evaluation protocol and milestone criteria.
