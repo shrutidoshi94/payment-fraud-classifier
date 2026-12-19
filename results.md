@@ -35,6 +35,8 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 008 | LightGBM, UID proxy and lean Optuna screen | dev_2 | CPU | 0.9385 | 0.9146 | 0.6120 | 22.95% | 51.76 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
 | 011 | XGBoost, lean Optuna screen | dev_1 | CPU | 0.9398 | 0.8836 | 0.5106 | 25.89% | 45.80 s | [Notebook](notebooks/011_xgboost_optuna.ipynb) |
 | 011 | XGBoost, lean Optuna screen | dev_2 | CPU | 0.9328 | 0.9096 | 0.5891 | 22.86% | 50.60 s | [Notebook](notebooks/011_xgboost_optuna.ipynb) |
+| 012 | CatBoost, lean Optuna screen | dev_1 | CPU | 0.9014 | 0.8590 | 0.4730 | 25.66% | 97.82 s | [Notebook](notebooks/012_catboost_optuna.ipynb) |
+| 012 | CatBoost, lean Optuna screen | dev_2 | CPU | 0.8953 | 0.8930 | 0.5673 | 22.76% | 122.67 s | [Notebook](notebooks/012_catboost_optuna.ipynb) |
 
 LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. The lean CatBoost run had a smaller fit gap and lower validation ROC-AUC on both folds. These runs used different tree budgets. The two-preset Optuna screen also reduced the gap and lost validation ROC-AUC on both folds. Because it changed the feature set and tree budget together, it cannot isolate the effect of UID.
 

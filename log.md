@@ -41,6 +41,8 @@ The chronological splits and logistic regression baseline are verified. The froz
 
 - Reran the holdout notebook in a clean kernel with Jupyter nbconvert. Recomputed ROC-AUC and average precision from its saved predictions with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv`. Verified the submission has 506,691 rows, aligned IDs, and finite probabilities.
 
+- Completed two-configuration Optuna screens for XGBoost and CatBoost using only the development folds. Both finished below the frozen blend on both folds.
+
 ### Next up
 
 - Keep any further work on this holdout exploratory. Any new final claim requires independent validation data.
