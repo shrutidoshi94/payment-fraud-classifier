@@ -78,6 +78,18 @@ Shortening the window lowered ROC-AUC on both folds. Recency weighting gained 0.
 
 Identity coverage rose from 16.09% to 20.36% and the share of transactions with a customer proxy seen in training rose from 38.60% to 42.50%. Fraud rose from 4.61% to 5.97% among unseen proxies and fell from 1.85% to 1.66% among seen proxies. Overall fraud rose from 3.54% to 4.14%. Those changes show shifts in which transactions had history and where fraud was concentrated. They are plausible contributors to the feature-effect reversal and are descriptive evidence. The final holdout features and labels were outside this experiment.
 
+### Separate models by customer history
+
+[Notebook 015](notebooks/015_customer_history_routing.ipynb) compared the shared all-history LightGBM with two specialists using identical model settings and validation IDs. A positive prior count under the approximate customer key routed a payment to the seen model. All other payments used the unseen model. The combined ranking used the specialists' raw scores.
+
+| Cohort | Shared ROC-AUC, dev_1 | Routed ROC-AUC, dev_1 | Shared ROC-AUC, dev_2 | Routed ROC-AUC, dev_2 |
+|---|---:|---:|---:|---:|
+| All payments | 0.89505 | 0.88889 | 0.92068 | 0.91956 |
+| Seen proxy | 0.88349 | 0.88845 | 0.90595 | 0.91967 |
+| Unseen proxy | 0.88944 | 0.87728 | 0.91237 | 0.90463 |
+
+The seen specialist improved within-cohort ROC-AUC on both folds. The unseen specialist and combined ranking lost ROC-AUC on both. Overall average precision also fell from 0.54534 to 0.51403 and from 0.61775 to 0.60640. Keep the shared model for overall ranking under this comparison. The benchmark holdout features and labels were excluded.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.

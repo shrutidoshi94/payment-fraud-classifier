@@ -60,3 +60,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only drift and recency check
 
 - Executed [notebook 014](notebooks/014_recency_and_drift.ipynb) from a fresh kernel. Verified the policies used identical validation IDs and labels. The 60-day training window lowered ROC-AUC in both periods. A 30-day weight half-life helped only the later period.
+
+## Development-only customer-history routing
+
+- Ran [notebook 015](notebooks/015_customer_history_routing.ipynb) in a clean kernel. Verified that its shared control exactly reproduced run 014 and that both policies scored identical validation IDs. The seen specialist improved its own cohort, while the combined ranking declined on both folds.
