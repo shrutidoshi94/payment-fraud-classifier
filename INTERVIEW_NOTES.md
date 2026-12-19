@@ -27,3 +27,7 @@ On the same two inputs, XGBoost improved ROC-AUC on both development folds. Aver
 The simple average of LightGBM and benchmark-inspired XGBoost improved ROC-AUC on both development windows. I froze that choice before evaluating the final quarter. It scored 0.92384 ROC-AUC, about 0.00747 above the past-only comparator and below the reported 0.9472 target. The reference used batch-wide features and stopped training using the scored quarter. The comparison taught me to report the actual scoring conditions alongside the number.
 
 I evaluated a sigmoid calibration on a later development window. It raised Brier loss, so I kept the raw scores. Ranking these scores was still useful. Reviewing 1% of holdout payments would have caught 25.61% of labeled fraud. A different, cost-based threshold flagged more payments and caught more fraud under the example costs.
+
+## What the feature ablation taught me
+
+I fixed the model settings and removed one block at a time. Every block improved ROC-AUC in the earlier window and reduced it in the later window. Time transforms still improved average precision in both. That made me cautious about promoting features based on a single time window or attributing the benchmark gap to one feature group.

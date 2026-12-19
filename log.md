@@ -52,3 +52,7 @@ The chronological splits and logistic regression baseline are verified. The froz
 The development runs are complete. Record per-fold metrics and artifacts in [results.md](results.md).
 
 Update this log after each work session. Use [project.md](project.md) for the evaluation protocol and milestone criteria.
+
+## Development-only feature ablation
+
+- Ran [notebook 013](notebooks/013_feature_ablation.ipynb) from a clean kernel and verified all ten fold/variant outputs. Every ablated block changed ROC-AUC in opposite directions across folds. The final holdout labels were excluded from this experiment.

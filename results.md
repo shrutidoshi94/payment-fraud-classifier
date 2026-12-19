@@ -51,6 +51,19 @@ LightGBM's 700-tree fit triggered the overfitting review on both folds. The trai
 | Average | 0.73609 | 0.77330 |
 | Stack | 0.73644 | 0.77332 |
 
+### Controlled feature ablation
+
+[Notebook 013](notebooks/013_feature_ablation.ipynb) fitted a fixed, seeded 120-tree LightGBM model with 234 benchmark-derived features, then removed one block at a time. The full model scored **0.89505 / 0.92068 ROC-AUC** and **0.54534 / 0.61775 average precision** on the two chronological development folds. Deltas are full minus ablated, so positive values favor keeping the block.
+
+| Feature block restored | ROC-AUC delta, dev_1 | ROC-AUC delta, dev_2 | AP delta, dev_1 | AP delta, dev_2 |
+|---|---:|---:|---:|---:|
+| Customer proxy | +0.00184 | −0.00146 | +0.01705 | −0.00498 |
+| Card, address, and email history | +0.00106 | −0.00174 | +0.00538 | −0.00937 |
+| Identity | +0.00131 | −0.00038 | +0.00932 | −0.00091 |
+| Time transforms | +0.00278 | −0.00213 | +0.00788 | +0.00059 |
+
+Each group improved ROC-AUC on the earlier fold and reduced it on the later fold. No tested removal improved both windows or exceeded the frozen blend on either. Time transforms improved average precision in both windows, which shows why ROC-AUC and average precision should be read together. Effects apply to this compact recipe and its chosen feature groups. The experiment leaves the published benchmark's batch statistics, early stopping, and other recipe differences unquantified.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
