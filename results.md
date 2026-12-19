@@ -103,6 +103,18 @@ The seen specialist improved within-cohort ROC-AUC on both folds. The unseen spe
 
 The calibrated hybrid improved shared-model ROC-AUC by 0.00145 and 0.00367. Most of that lift came from routing to the seen specialist. Calibration changed hybrid ROC-AUC by +0.00008 and −0.00018, improved average precision on both folds, and increased Brier loss on the earlier fold (0.02224 to 0.02231) while reducing it on the later fold (0.02334 to 0.02332). Both hybrid variants remain below the frozen blend on both development windows.
 
+### Calibrated hybrid component swap
+
+[Notebook 017](notebooks/017_blend_component_swap.ipynb) joined the verified saved predictions for runs 005, 007, and 016 on exact development transaction IDs and labels. It held the XGBoost predictions and equal weights fixed. This evaluated a component swap without refitting the earlier models. The final holdout features and labels were excluded.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| Original LightGBM + XGBoost | **0.91035** | **0.93535** | **0.57738** | **0.65758** |
+| Raw hybrid + XGBoost | 0.90421 | 0.92968 | 0.55764 | 0.63795 |
+| Calibrated hybrid + XGBoost | 0.90443 | 0.92935 | 0.56059 | 0.63992 |
+
+The calibrated swap lost 0.00591 and 0.00601 ROC-AUC. Keep the original blend. The hybrid uses a smaller LightGBM recipe, so these results measure the requested substitution and cannot isolate routing at equal training capacity.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.

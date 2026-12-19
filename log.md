@@ -68,3 +68,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only hybrid routing and calibration
 
 - Executed [notebook 016](notebooks/016_calibrated_history_hybrid.ipynb) from a clean kernel. Verified validation IDs, shared scores, and raw hybrid scores against run 015. The calibrated hybrid beat the shared LightGBM on both folds while the frozen blend retained the highest ROC-AUC.
+
+## Development-only blend component swap
+
+- Executed [notebook 017](notebooks/017_blend_component_swap.ipynb) in a fresh kernel using verified saved development predictions. Reproduced the original blend ROC-AUC on both folds. Replacing LightGBM with the calibrated hybrid lowered ROC-AUC and average precision on both folds.
