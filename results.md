@@ -127,6 +127,18 @@ The calibrated swap lost 0.00591 and 0.00601 ROC-AUC. Keep the original blend. T
 
 The calibrated swap lowered earlier-fold ROC-AUC by 0.00131 and raised later-fold ROC-AUC by 0.00040. Average precision increased by 0.00819 and 0.01034, and Brier loss decreased on both folds. The original blend retained higher mean development ROC-AUC. Relative to the smaller calibrated replacement in run 017, the matched-capacity version gained 0.00460 and 0.00641 ROC-AUC.
 
+### Three-component blend with earlier-data weights
+
+[Notebook 019](notebooks/019_tuned_three_component_blend.ipynb) used the earliest development training period to fit models (first 60%), calibrate the hybrid (next 20%), and tune the weights (last 20%). A 36-point grid selected weights of **40% original LightGBM, 20% XGBoost, and 40% calibrated 700-tree hybrid** by ROC-AUC. All three components had a minimum weight of 10%. The weights were frozen before applying them to the verified scores for both later development folds. The final holdout features and labels were excluded.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| Original 50/50 | **0.91035** | **0.93535** | 0.57738 | 0.65758 |
+| Tuned three-component | 0.90972 | 0.93500 | **0.58624** | **0.66497** |
+| Change | −0.00062 | −0.00036 | +0.00886 | +0.00738 |
+
+The added component improved average precision on both development folds. ROC-AUC fell slightly on both, so the original remains the highest-ROC-AUC blend.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.

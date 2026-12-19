@@ -76,3 +76,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only matched-capacity hybrid blend
 
 - Ran [notebook 018](notebooks/018_matched_capacity_hybrid_blend.ipynb) in a clean kernel, training the 700-tree specialist and earlier calibration models. Verified both folds reproduce the original blend and use identical transaction IDs, labels, and XGBoost scores. The calibrated replacement improved average precision on both folds with mixed ROC-AUC changes.
+
+## Development-only three-component blend
+
+- Executed [notebook 019](notebooks/019_tuned_three_component_blend.ipynb) from a clean kernel. Fitted the component recipes on earlier data and selected one weight vector before both development validation periods. Independently verified the saved blend formulas and exact comparison IDs. Average precision improved on both development folds and ROC-AUC fell slightly on both.
