@@ -92,3 +92,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only fine blend grid with a ROC-AUC floor
 
 - Executed [notebook 022](notebooks/022_auc_floor_blend_grid.ipynb) in a fresh kernel. The earlier tuning window selected 34.75/35.25/30 under the 40/40/20 ROC-AUC floor. Verified the saved formulas and matching IDs. The selection improved average precision but lost a small amount of ROC-AUC on both development folds.
+
+## Isolated original benchmark replication
+
+- Ran the unmodified supplied notebook on private Kaggle GPU. It failed before training. A separate compatibility replay retained the original benchmark feature construction, split, and early stopping and completed at **0.9477455403110484 ROC-AUC**. Verified the score and split against the downloaded metrics and execution log. The reproduction recipe and runtime are in [the separate benchmark record](docs/BENCHMARK_REPLICATION.md).
