@@ -34,3 +34,15 @@ python scripts/prepare_benchmark_replication.py \
 ```
 
 The script checks the supplied notebook's SHA-256 before making cell-indexed changes. On Kaggle, attach the `ieee-fraud-detection` competition files and enable the NVIDIA T4 accelerator. The clean replay produces `benchmark_replication_metrics.json` after the validation checkpoint.
+
+## Batch-protocol challenger
+
+[Run 023](../notebooks/023_benchmark_batch_challenger.ipynb) rebuilt the same 263 benchmark features. It used the earlier 62.5% of rows for initial fitting and the next 12.5% to choose 584 XGBoost trees and search 66 blend weights. The frozen weights were **40% XGBoost, 10% shared LightGBM, and 50% customer-history hybrid**. The hybrid used the matched specialist for transactions with prior matching history and the shared model otherwise. After selection, the components were refit on the first 75% and scored on the final quarter.
+
+| Final-quarter comparison | ROC-AUC | Average precision |
+|---|---:|---:|
+| Compatibility replay | 0.94774554 | — |
+| Run 023 XGBoost with earlier-selected tree count | 0.94669038 | 0.66855596 |
+| Run 023 frozen blend | **0.94898356** | **0.67457875** |
+
+The blend gained **0.00123802 ROC-AUC** over the compatibility replay. The [private Kaggle run](https://www.kaggle.com/code/shrutidoshi94/ieee-fraud-benchmark-batch-challenger/1) completed, and ROC-AUC and average precision were independently recomputed from its 147,635 prediction rows. This is an exploratory result under the same batch-feature protocol on the previously evaluated quarter.

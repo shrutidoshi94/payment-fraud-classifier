@@ -96,3 +96,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Isolated original benchmark replication
 
 - Ran the unmodified supplied notebook on private Kaggle GPU. It failed before training. A separate compatibility replay retained the original benchmark feature construction, split, and early stopping and completed at **0.9477455403110484 ROC-AUC**. Verified the score and split against the downloaded metrics and execution log. The reproduction recipe and runtime are in [the separate benchmark record](docs/BENCHMARK_REPLICATION.md).
+
+## Isolated batch benchmark challenger
+
+- Ran [notebook 023](notebooks/023_benchmark_batch_challenger.ipynb) on private Kaggle GPU. Earlier-data weight selection and history routing reached **0.94898356 ROC-AUC** and **0.67457875 average precision** under the benchmark's batch protocol. Independently recomputed metrics from exported predictions. The [separate benchmark record](docs/BENCHMARK_REPLICATION.md) contains the comparison.
