@@ -2,6 +2,10 @@
 
 This project explores whether transaction, device, and payment-history signals can rank fraudulent online payments. Of 590,540 labeled payments, 20,663 (3.50%) are labeled fraud. Predicting every payment as legitimate would yield 96.50% accuracy and catch zero fraud.
 
+## Verified result
+
+The frozen LightGBM and XGBoost blend scored **0.92384 ROC-AUC** and **0.57773 average precision** on 147,635 chronologically held-out payments. It improved on the past-only benchmark implementation by **0.00747 ROC-AUC** and fell short of the reported **0.9472** target. The top 1% of scores captured **25.61%** of labeled fraud in the holdout. Open the [final notebook](notebooks/009_frozen_holdout.ipynb) for calibration, threshold tradeoffs, and Tree SHAP explanations.
+
 ## Start here
 
 | Document | What you'll find |
@@ -30,4 +34,4 @@ make check
 jupyter notebook notebooks/
 ```
 
-Open a notebook and run it from a clean kernel. Each experiment has its own notebook and declares its inputs and settings. Shared split and pipeline code lives in `src/`, checks in `tests/`, and run utilities in `scripts/`. Generated models and predictions belong in the Git-ignored `artifacts/` directory. See the [local workflow](docs/WORKFLOW.md) for verification and milestone commits.
+Open a notebook and run it from a clean kernel. Each experiment has its own notebook and declares its inputs and settings. Shared split and pipeline code lives in `src/`, checks in `tests/`, and run utilities in `scripts/`. Generated models and predictions belong in the Git-ignored `artifacts/` directory. Run 009 writes the submission to `artifacts/009/submission.csv`. Recompute the holdout scores with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv` after executing that notebook. See the [local workflow](docs/WORKFLOW.md) for verification and milestone commits.

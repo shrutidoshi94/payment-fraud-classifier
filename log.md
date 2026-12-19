@@ -4,7 +4,7 @@
 
 ## Current status
 
-The chronological splits and logistic regression baseline are verified. Development comparisons are complete. The frozen blend is running on the benchmark holdout. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The chronological splits and logistic regression baseline are verified. The frozen holdout evaluation and local submission are complete. The blend scored 0.92384 ROC-AUC, below the 0.9472 target. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
 
 ## December 18, 2026
 
@@ -37,9 +37,13 @@ The chronological splits and logistic regression baseline are verified. Developm
 
 - Verified the [past-only benchmark-inspired XGBoost](notebooks/007_benchmark_history.ipynb) on both folds. The equal-weight average of this run and LightGBM improved development ROC-AUC on both folds, so the blend was frozen for evaluation.
 
+- Evaluated the frozen blend once on 147,635 benchmark holdout payments. It scored 0.923843682012743 ROC-AUC versus 0.916371239399748 for the past-only comparator. The 0.9472 target was not met.
+
+- Reran the holdout notebook in a clean kernel with Jupyter nbconvert. Recomputed ROC-AUC and average precision from its saved predictions with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv`. Verified the submission has 506,691 rows, aligned IDs, and finite probabilities.
+
 ### Next up
 
-- Audit the frozen holdout evaluation, explain the threshold results, and check the generated submission file.
+- Keep any further work on this holdout exploratory. Any new final claim requires independent validation data.
 
 ## Training runs
 

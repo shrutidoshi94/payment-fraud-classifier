@@ -33,6 +33,8 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 007 | Benchmark-inspired XGBoost, past-only customer features | dev_2 | CPU | 0.9741 | 0.9297 | 0.6402 | 22.92% | 592.94 s | [Notebook](notebooks/007_benchmark_history.ipynb) |
 | 008 | LightGBM, UID proxy and lean Optuna screen | dev_1 | CPU | 0.9451 | 0.8874 | 0.5248 | 26.00% | 43.87 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
 | 008 | LightGBM, UID proxy and lean Optuna screen | dev_2 | CPU | 0.9385 | 0.9146 | 0.6120 | 22.95% | 51.76 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
+| 011 | XGBoost, lean Optuna screen | dev_1 | CPU | 0.9398 | 0.8836 | 0.5106 | 25.89% | 45.80 s | [Notebook](notebooks/011_xgboost_optuna.ipynb) |
+| 011 | XGBoost, lean Optuna screen | dev_2 | CPU | 0.9328 | 0.9096 | 0.5891 | 22.86% | 50.60 s | [Notebook](notebooks/011_xgboost_optuna.ipynb) |
 
 LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. The lean CatBoost run had a smaller fit gap and lower validation ROC-AUC on both folds. These runs used different tree budgets. The two-preset Optuna screen also reduced the gap and lost validation ROC-AUC on both folds. Because it changed the feature set and tree budget together, it cannot isolate the effect of UID.
 
@@ -49,12 +51,24 @@ LightGBM's 700-tree fit triggered the overfitting review on both folds. The trai
 
 ### Frozen challenger selection
 
-The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
+The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
 
 ## Final holdout
 
-Evaluation in progress on 147,635 benchmark transactions (IDs 3429905–3577539) with the frozen equal-weight blend. Label any later runs on the same holdout exploratory.
+The [frozen evaluation notebook](notebooks/009_frozen_holdout.ipynb) uses the exact 147,635-row benchmark holdout (transaction IDs 3429905–3577539). The challenger was selected on development folds and evaluated once.
+
+| Holdout result | ROC-AUC |
+|---|---:|
+| Frozen equal-weight blend | **0.923843682012743** |
+| Past-only benchmark-inspired XGBoost | 0.916371239399748 |
+| Supplied notebook, reported with batch features and holdout early stopping | 0.9472 |
+
+The blend improved on the past-only comparator by **0.007472442612994**. It fell **0.023356317987257** below the project target. The target was not met. Any future scores on these same transactions are exploratory.
+
+Average precision was **0.5777** at **3.45%** fraud prevalence. Reviewing the top 1% (1,477 payments) would have caught **25.61%** of fraud at **88.42%** precision. These figures describe the labeled holdout.
+
+The sigmoid calibration raised Brier loss on the second development fold (0.02239 versus 0.02188), so the frozen policy used raw scores. Holdout Brier loss was 0.02078. At the illustrative cost threshold of 0.051435, the model flagged 17,770 payments, including 4,034 labeled fraud and 13,736 labeled non-fraud. It missed 1,066 labeled frauds. With costs of 1 per review and 25 per missed fraud, the holdout cost was 44,420 units. The cost threshold and 1% review budget answer different operational questions.
 
 ## Kaggle submissions
 
-Pending. Record the run ID, submission ID, date, and leaderboard score when available.
+Run 009 generated `artifacts/009/submission.csv` locally. All 506,691 rows match the sample submission IDs and order, and every score is in [0, 1]. A Kaggle upload and leaderboard score have not been recorded.
