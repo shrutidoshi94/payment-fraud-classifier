@@ -21,6 +21,8 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 001 | Logistic regression, amount and product | dev_2 | CPU | 0.7055 | 0.7643 | 0.1292 | 4.58% | 1.25 s | [Notebook](notebooks/001_logistic_regression.ipynb) |
 | 002 | XGBoost, amount and product | dev_1 | CPU | 0.7401 | 0.7383 | 0.0951 | 4.13% | 15.06 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
 | 002 | XGBoost, amount and product | dev_2 | CPU | 0.7397 | 0.7702 | 0.1203 | 3.90% | 6.37 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
+| 004 | XGBoost, transaction and history features | dev_1 | CPU | 0.9500 | 0.8888 | 0.5246 | 26.16% | 45.99 s | [Notebook](notebooks/004_xgboost_history.ipynb) |
+| 004 | XGBoost, transaction and history features | dev_2 | CPU | 0.9428 | 0.9160 | 0.6058 | 22.89% | 59.27 s | [Notebook](notebooks/004_xgboost_history.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_1 | CPU | 0.9996 | 0.9061 | 0.5745 | 26.69% | 119.59 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_2 | CPU | 0.9987 | 0.9319 | 0.6501 | 22.99% | 151.91 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 006 | CatBoost, transaction and history features | dev_1 | CPU | 0.9100 | 0.8654 | 0.4927 | 25.85% | 87.15 s | [Notebook](notebooks/006_catboost_history.ipynb) |

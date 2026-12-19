@@ -117,8 +117,8 @@ def prepare_pair(train, valid, feature_set):
             x_valid[f"{column}_frequency"] = valid[column].map(frequencies)
     for column in x_train.select_dtypes(exclude="number"):
         categories = pd.Index(x_train[column].dropna().unique())
-        x_train[column] = pd.Categorical(x_train[column], categories=categories).codes
-        x_valid[column] = pd.Categorical(x_valid[column], categories=categories).codes
+        x_train[column] = categories.get_indexer(x_train[column])
+        x_valid[column] = categories.get_indexer(x_valid[column])
     assert x_train.columns.equals(x_valid.columns) and TARGET not in x_train
     return x_train.astype("float32"), x_valid.astype("float32")
 

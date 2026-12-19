@@ -29,6 +29,8 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Executed the lean [CatBoost history run](notebooks/006_catboost_history.ipynb). It scored 0.8654 and 0.8975 ROC-AUC on the two folds.
 
+- Executed [XGBoost with transaction and history features](notebooks/004_xgboost_history.ipynb). Its development ROC-AUC was 0.8888 and 0.9160, below LightGBM on both folds.
+
 ### Next up
 
 - Compare tree models on the saved development splits before opening the holdout.
