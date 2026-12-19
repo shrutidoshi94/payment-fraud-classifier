@@ -139,6 +139,18 @@ The calibrated swap lowered earlier-fold ROC-AUC by 0.00131 and raised later-fol
 
 The added component improved average precision on both development folds. ROC-AUC fell slightly on both, so the original remains the highest-ROC-AUC blend.
 
+### Fine weight grid near the original blend
+
+[Notebook 020](notebooks/020_fine_blend_weight_grid.ipynb) tested 120 one-point allocations near 50/50 on run 019's earlier tuning window. Hybrid weights ranged from 1% to 20% and each original component stayed between 40% and 50%. The selected allocation maximized earlier-window average precision among candidates that improved it and preserved or improved ROC-AUC. It was frozen at **40% original LightGBM, 40% XGBoost, and 20% calibrated 700-tree hybrid** before evaluating either development fold.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| Original 50/50 | 0.91035 | 0.93535 | 0.57738 | 0.65758 |
+| Selected 40/40/20 | **0.91090** | **0.93622** | **0.58364** | **0.66373** |
+| Change | +0.00056 | +0.00087 | +0.00625 | +0.00615 |
+
+The selected blend improved both metrics on both development folds. Its hybrid weight reached the 20% search limit. Final holdout features and labels were excluded. The gains are development results.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.

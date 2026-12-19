@@ -80,3 +80,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only three-component blend
 
 - Executed [notebook 019](notebooks/019_tuned_three_component_blend.ipynb) from a clean kernel. Fitted the component recipes on earlier data and selected one weight vector before both development validation periods. Independently verified the saved blend formulas and exact comparison IDs. Average precision improved on both development folds and ROC-AUC fell slightly on both.
+
+## Development-only fine blend grid
+
+- Executed [notebook 020](notebooks/020_fine_blend_weight_grid.ipynb) in a clean kernel. Selected 40/40/20 using the earlier window and verified the exact scores and matching transaction IDs on both development folds. ROC-AUC and average precision improved in both periods.
