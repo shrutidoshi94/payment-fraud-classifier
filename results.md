@@ -151,6 +151,18 @@ The added component improved average precision on both development folds. ROC-AU
 
 The selected blend improved both metrics on both development folds. Its hybrid weight reached the 20% search limit. Final holdout features and labels were excluded. The gains are development results.
 
+### Expanded fine grid around 40/40/20
+
+[Notebook 021](notebooks/021_expanded_blend_weight_grid.ipynb) compared 386 half-percentage-point allocations on the same earlier tuning window, with hybrid weight from 15% to 30% and each original component from 35% to 45%. It selected **35% original LightGBM, 35% XGBoost, and 30% calibrated hybrid** before evaluating either development fold. The selected hybrid weight reached the 30% search limit.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| Original 50/50 | 0.91035 | 0.93535 | 0.57738 | 0.65758 |
+| 40/40/20 | **0.91090** | **0.93622** | 0.58364 | 0.66373 |
+| Selected 35/35/30 | 0.91067 | 0.93599 | **0.58555** | **0.66533** |
+
+Compared with 40/40/20, the selected blend gained 0.00191 and 0.00160 average precision and lost about 0.00023 ROC-AUC on each fold. It improved both metrics on both folds versus the original 50/50 blend. For the project's ROC-AUC objective, 40/40/20 remains the stronger development choice. The final holdout features and labels were excluded.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
