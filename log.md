@@ -31,6 +31,10 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Executed [XGBoost with transaction and history features](notebooks/004_xgboost_history.ipynb). Its development ROC-AUC was 0.8888 and 0.9160, below LightGBM on both folds.
 
+- Completed a [two-configuration LightGBM Optuna screen](notebooks/008_lightgbm_uid_optuna.ipynb) with a customer proxy. Its best lean recipe improved the train–validation gaps and lost ROC-AUC against the larger LightGBM on both folds.
+
+- Ran the lean [raw-feature XGBoost experiment](notebooks/003_xgboost_raw.ipynb). It scored 0.8778 and 0.9066 ROC-AUC. The raw and history runs used different tree settings, so this does not isolate the effect of feature engineering.
+
 ### Next up
 
 - Compare tree models on the saved development splits before opening the holdout.

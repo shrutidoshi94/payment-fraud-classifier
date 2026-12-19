@@ -21,14 +21,18 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 001 | Logistic regression, amount and product | dev_2 | CPU | 0.7055 | 0.7643 | 0.1292 | 4.58% | 1.25 s | [Notebook](notebooks/001_logistic_regression.ipynb) |
 | 002 | XGBoost, amount and product | dev_1 | CPU | 0.7401 | 0.7383 | 0.0951 | 4.13% | 15.06 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
 | 002 | XGBoost, amount and product | dev_2 | CPU | 0.7397 | 0.7702 | 0.1203 | 3.90% | 6.37 s | [Notebook](notebooks/002_xgboost_basic.ipynb) |
+| 003 | XGBoost, raw transaction features | dev_1 | CPU | 0.9276 | 0.8778 | 0.5006 | 25.43% | 22.30 s | [Notebook](notebooks/003_xgboost_raw.ipynb) |
+| 003 | XGBoost, raw transaction features | dev_2 | CPU | 0.9222 | 0.9066 | 0.5964 | 22.95% | 27.70 s | [Notebook](notebooks/003_xgboost_raw.ipynb) |
 | 004 | XGBoost, transaction and history features | dev_1 | CPU | 0.9500 | 0.8888 | 0.5246 | 26.16% | 45.99 s | [Notebook](notebooks/004_xgboost_history.ipynb) |
 | 004 | XGBoost, transaction and history features | dev_2 | CPU | 0.9428 | 0.9160 | 0.6058 | 22.89% | 59.27 s | [Notebook](notebooks/004_xgboost_history.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_1 | CPU | 0.9996 | 0.9061 | 0.5745 | 26.69% | 119.59 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 005 | LightGBM, transaction and history features | dev_2 | CPU | 0.9987 | 0.9319 | 0.6501 | 22.99% | 151.91 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 006 | CatBoost, transaction and history features | dev_1 | CPU | 0.9100 | 0.8654 | 0.4927 | 25.85% | 87.15 s | [Notebook](notebooks/006_catboost_history.ipynb) |
 | 006 | CatBoost, transaction and history features | dev_2 | CPU | 0.9037 | 0.8975 | 0.5782 | 22.89% | 112.39 s | [Notebook](notebooks/006_catboost_history.ipynb) |
+| 008 | LightGBM, UID proxy and lean Optuna screen | dev_1 | CPU | 0.9451 | 0.8874 | 0.5248 | 26.00% | 43.87 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
+| 008 | LightGBM, UID proxy and lean Optuna screen | dev_2 | CPU | 0.9385 | 0.9146 | 0.6120 | 22.95% | 51.76 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
 
-LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. The lean CatBoost run had a smaller fit gap and lower validation ROC-AUC on both folds. These runs used different tree budgets.
+LightGBM's 700-tree fit triggered the overfitting review on both folds. The train–validation gaps were 0.0936 and 0.0669. The lean CatBoost run had a smaller fit gap and lower validation ROC-AUC on both folds. These runs used different tree budgets. The two-preset Optuna screen also reduced the gap and lost validation ROC-AUC on both folds. Because it changed the feature set and tree budget together, it cannot isolate the effect of UID.
 
 ### Two-feature ensemble experiment
 
