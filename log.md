@@ -56,3 +56,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only feature ablation
 
 - Ran [notebook 013](notebooks/013_feature_ablation.ipynb) from a clean kernel and verified all ten fold/variant outputs. Every ablated block changed ROC-AUC in opposite directions across folds. The final holdout labels were excluded from this experiment.
+
+## Development-only drift and recency check
+
+- Executed [notebook 014](notebooks/014_recency_and_drift.ipynb) from a fresh kernel. Verified the policies used identical validation IDs and labels. The 60-day training window lowered ROC-AUC in both periods. A 30-day weight half-life helped only the later period.

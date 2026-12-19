@@ -64,6 +64,20 @@ LightGBM's 700-tree fit triggered the overfitting review on both folds. The trai
 
 Each group improved ROC-AUC on the earlier fold and reduced it on the later fold. No tested removal improved both windows or exceeded the frozen blend on either. Time transforms improved average precision in both windows, which shows why ROC-AUC and average precision should be read together. Effects apply to this compact recipe and its chosen feature groups. The experiment leaves the published benchmark's batch statistics, early stopping, and other recipe differences unquantified.
 
+### Drift and training recency
+
+[Notebook 014](notebooks/014_recency_and_drift.ipynb) reproduced the full-feature baseline from run 013, then compared two fixed alternatives on the same development rows. The 60-day window refitted feature statistics on the shorter training period. The 30-day half-life used all history and changed only the model's training weights.
+
+| Training policy | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| All history | 0.89505 | 0.92068 | 0.54534 | 0.61775 |
+| Last 60 days | 0.89358 | 0.91788 | 0.53082 | 0.60051 |
+| All history, 30-day half-life | 0.89374 | 0.92444 | 0.53230 | 0.62499 |
+
+Shortening the window lowered ROC-AUC on both folds. Recency weighting gained 0.00376 on the later fold and lost 0.00131 on the earlier fold. Neither policy improved both windows. The best later score remained below the frozen blend's 0.93535 on that fold.
+
+Identity coverage rose from 16.09% to 20.36% and the share of transactions with a customer proxy seen in training rose from 38.60% to 42.50%. Fraud rose from 4.61% to 5.97% among unseen proxies and fell from 1.85% to 1.66% among seen proxies. Overall fraud rose from 3.54% to 4.14%. Those changes show shifts in which transactions had history and where fraud was concentrated. They are plausible contributors to the feature-effect reversal and are descriptive evidence. The final holdout features and labels were outside this experiment.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
