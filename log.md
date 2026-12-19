@@ -64,3 +64,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only customer-history routing
 
 - Ran [notebook 015](notebooks/015_customer_history_routing.ipynb) in a clean kernel. Verified that its shared control exactly reproduced run 014 and that both policies scored identical validation IDs. The seen specialist improved its own cohort, while the combined ranking declined on both folds.
+
+## Development-only hybrid routing and calibration
+
+- Executed [notebook 016](notebooks/016_calibrated_history_hybrid.ipynb) from a clean kernel. Verified validation IDs, shared scores, and raw hybrid scores against run 015. The calibrated hybrid beat the shared LightGBM on both folds while the frozen blend retained the highest ROC-AUC.
