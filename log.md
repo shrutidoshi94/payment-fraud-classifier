@@ -4,7 +4,7 @@
 
 ## Current status
 
-The chronological splits and logistic regression baseline are verified. Tree-model comparisons are underway. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The chronological splits and logistic regression baseline are verified. Development comparisons are complete. The frozen blend is running on the benchmark holdout. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
 
 ## December 18, 2026
 
@@ -35,12 +35,14 @@ The chronological splits and logistic regression baseline are verified. Tree-mod
 
 - Ran the lean [raw-feature XGBoost experiment](notebooks/003_xgboost_raw.ipynb). It scored 0.8778 and 0.9066 ROC-AUC. The raw and history runs used different tree settings, so this does not isolate the effect of feature engineering.
 
+- Verified the [past-only benchmark-inspired XGBoost](notebooks/007_benchmark_history.ipynb) on both folds. The equal-weight average of this run and LightGBM improved development ROC-AUC on both folds, so the blend was frozen for evaluation.
+
 ### Next up
 
-- Compare tree models on the saved development splits before opening the holdout.
+- Audit the frozen holdout evaluation, explain the threshold results, and check the generated submission file.
 
 ## Training runs
 
-The logistic regression run is complete. Record per-fold metrics and artifacts in [results.md](results.md).
+The development runs are complete. Record per-fold metrics and artifacts in [results.md](results.md).
 
 Update this log after each work session. Use [project.md](project.md) for the evaluation protocol and milestone criteria.

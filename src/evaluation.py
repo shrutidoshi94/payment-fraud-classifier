@@ -37,3 +37,30 @@ def summarize_predictions(predictions: pd.DataFrame, review_fraction: float = 0.
         "review_precision": caught / budget,
         "review_recall": caught / int(labels.sum()),
     }
+
+
+def choose_cost_threshold(predictions: pd.DataFrame, review_cost: float, missed_fraud_cost: float) -> float:
+    """Choose a threshold on development predictions with tied scores handled as a group."""
+    if review_cost <= 0 or missed_fraud_cost <= 0:
+        raise ValueError("Costs must be positive.")
+    frame = checked_predictions(predictions)
+    groups = frame.groupby("score", sort=True).isFraud.agg(["size", "sum"]).iloc[::-1]
+    costs = review_cost * groups["size"].cumsum() + missed_fraud_cost * (
+        frame.isFraud.sum() - groups["sum"].cumsum()
+    )
+    no_review_cost = missed_fraud_cost * frame.isFraud.sum()
+    if no_review_cost <= costs.min():
+        return float("inf")
+    return float(costs.idxmin())
+
+
+def decision_counts(predictions: pd.DataFrame, threshold: float) -> dict:
+    """Count the decisions at a threshold already selected on earlier data."""
+    frame = checked_predictions(predictions)
+    flagged, fraud = frame.score.ge(threshold), frame.isFraud.eq(1)
+    return {
+        "true_positive": int((flagged & fraud).sum()),
+        "false_positive": int((flagged & ~fraud).sum()),
+        "false_negative": int((~flagged & fraud).sum()),
+        "true_negative": int((~flagged & ~fraud).sum()),
+    }

@@ -29,6 +29,8 @@ Each row reports a run on one forward-in-time fold. Link each run to its indepen
 | 005 | LightGBM, transaction and history features | dev_2 | CPU | 0.9987 | 0.9319 | 0.6501 | 22.99% | 151.91 s | [Notebook](notebooks/005_lightgbm_history.ipynb) |
 | 006 | CatBoost, transaction and history features | dev_1 | CPU | 0.9100 | 0.8654 | 0.4927 | 25.85% | 87.15 s | [Notebook](notebooks/006_catboost_history.ipynb) |
 | 006 | CatBoost, transaction and history features | dev_2 | CPU | 0.9037 | 0.8975 | 0.5782 | 22.89% | 112.39 s | [Notebook](notebooks/006_catboost_history.ipynb) |
+| 007 | Benchmark-inspired XGBoost, past-only customer features | dev_1 | CPU | 0.9786 | 0.9027 | 0.5511 | 26.08% | 455.43 s | [Notebook](notebooks/007_benchmark_history.ipynb) |
+| 007 | Benchmark-inspired XGBoost, past-only customer features | dev_2 | CPU | 0.9741 | 0.9297 | 0.6402 | 22.92% | 592.94 s | [Notebook](notebooks/007_benchmark_history.ipynb) |
 | 008 | LightGBM, UID proxy and lean Optuna screen | dev_1 | CPU | 0.9451 | 0.8874 | 0.5248 | 26.00% | 43.87 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
 | 008 | LightGBM, UID proxy and lean Optuna screen | dev_2 | CPU | 0.9385 | 0.9146 | 0.6120 | 22.95% | 51.76 s | [Notebook](notebooks/008_lightgbm_uid_optuna.ipynb) |
 
@@ -45,9 +47,13 @@ LightGBM's 700-tree fit triggered the overfitting review on both folds. The trai
 | Average | 0.73609 | 0.77330 |
 | Stack | 0.73644 | 0.77332 |
 
+### Frozen challenger selection
+
+The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
+
 ## Final holdout
 
-Pending. Record the holdout ID set, frozen challenger, reproduced benchmark, unrounded ROC-AUC difference, average precision, and recall at the 1% review budget. Label any later runs on the same holdout exploratory.
+Evaluation in progress on 147,635 benchmark transactions (IDs 3429905–3577539) with the frozen equal-weight blend. Label any later runs on the same holdout exploratory.
 
 ## Kaggle submissions
 
