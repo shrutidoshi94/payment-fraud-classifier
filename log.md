@@ -72,3 +72,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only blend component swap
 
 - Executed [notebook 017](notebooks/017_blend_component_swap.ipynb) in a fresh kernel using verified saved development predictions. Reproduced the original blend ROC-AUC on both folds. Replacing LightGBM with the calibrated hybrid lowered ROC-AUC and average precision on both folds.
+
+## Development-only matched-capacity hybrid blend
+
+- Ran [notebook 018](notebooks/018_matched_capacity_hybrid_blend.ipynb) in a clean kernel, training the 700-tree specialist and earlier calibration models. Verified both folds reproduce the original blend and use identical transaction IDs, labels, and XGBoost scores. The calibrated replacement improved average precision on both folds with mixed ROC-AUC changes.

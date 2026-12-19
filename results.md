@@ -115,6 +115,18 @@ The calibrated hybrid improved shared-model ROC-AUC by 0.00145 and 0.00367. Most
 
 The calibrated swap lost 0.00591 and 0.00601 ROC-AUC. Keep the original blend. The hybrid uses a smaller LightGBM recipe, so these results measure the requested substitution and cannot isolate routing at equal training capacity.
 
+### Matched-capacity hybrid component swap
+
+[Notebook 018](notebooks/018_matched_capacity_hybrid_blend.ipynb) trained the customer-history specialist using the original all-V LightGBM features and 700-tree settings. The approximate customer key only routed payments. The shared branch reused the original outer development scores. Each calibration model learned from out-of-time scores inside its outer training fold. Both blends used the same XGBoost scores and 50/50 weights. Final holdout features and labels were excluded.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| Original LightGBM + XGBoost | **0.91035** | 0.93535 | 0.57738 | 0.65758 |
+| Raw matched-capacity hybrid + XGBoost | 0.90705 | 0.93493 | 0.57123 | 0.65478 |
+| Calibrated matched-capacity hybrid + XGBoost | 0.90904 | **0.93575** | **0.58557** | **0.66792** |
+
+The calibrated swap lowered earlier-fold ROC-AUC by 0.00131 and raised later-fold ROC-AUC by 0.00040. Average precision increased by 0.00819 and 0.01034, and Brier loss decreased on both folds. The original blend retained higher mean development ROC-AUC. Relative to the smaller calibrated replacement in run 017, the matched-capacity version gained 0.00460 and 0.00641 ROC-AUC.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
