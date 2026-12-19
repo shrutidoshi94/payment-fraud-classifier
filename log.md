@@ -88,3 +88,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Development-only expanded blend grid
 
 - Executed [notebook 021](notebooks/021_expanded_blend_weight_grid.ipynb) in a fresh kernel. The earlier-data grid selected 35/35/30. Verified the frozen formula and exact transaction alignment. Average precision improved relative to 40/40/20 while ROC-AUC declined slightly on both folds.
+
+## Development-only fine blend grid with a ROC-AUC floor
+
+- Executed [notebook 022](notebooks/022_auc_floor_blend_grid.ipynb) in a fresh kernel. The earlier tuning window selected 34.75/35.25/30 under the 40/40/20 ROC-AUC floor. Verified the saved formulas and matching IDs. The selection improved average precision but lost a small amount of ROC-AUC on both development folds.

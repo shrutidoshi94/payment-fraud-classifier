@@ -163,6 +163,18 @@ The selected blend improved both metrics on both development folds. Its hybrid w
 
 Compared with 40/40/20, the selected blend gained 0.00191 and 0.00160 average precision and lost about 0.00023 ROC-AUC on each fold. It improved both metrics on both folds versus the original 50/50 blend. For the project's ROC-AUC objective, 40/40/20 remains the stronger development choice. The final holdout features and labels were excluded.
 
+### Fine grid with the 40/40/20 ROC-AUC floor
+
+[Notebook 022](notebooks/022_auc_floor_blend_grid.ipynb) tested 841 quarter-percentage-point allocations on the shared earlier tuning window, with 20%–30% hybrid and at most five percentage points between the original component weights. Of these, 803 improved earlier-window average precision and met the exact 40/40/20 ROC-AUC floor. The highest-AP eligible blend, **34.75% original LightGBM, 35.25% XGBoost, and 30% calibrated hybrid**, was frozen before checking the development folds.
+
+| Blend | ROC-AUC, dev_1 | ROC-AUC, dev_2 | Average precision, dev_1 | Average precision, dev_2 |
+|---|---:|---:|---:|---:|
+| 40/40/20 | **0.910905** | **0.936223** | 0.583635 | 0.663727 |
+| Selected 34.75/35.25/30 | 0.910672 | 0.935998 | **0.585534** | **0.665353** |
+| Change | −0.000233 | −0.000225 | +0.001899 | +0.001626 |
+
+The earlier-data constraint did not carry forward. The selected blend improved average precision and lost a small amount of ROC-AUC on both folds, so it failed the requested no-loss criterion and 40/40/20 remains the ROC-AUC choice. Only the frozen selection was scored on the development folds. The final holdout features and labels were excluded.
+
 ### Frozen challenger selection
 
 The equal-weight average of runs 005 and 007 scored **0.91035** and **0.93535** ROC-AUC on the two development folds. Average precision was **0.57738** and **0.65758**. The blend was selected before inspecting any final holdout predictions. The later Optuna screens were development-only checks and did not change it. Both constituents triggered the fit-gap review. The lower-capacity models ranked worse on both folds, and blending improved both validation scores over the strongest standalone model.
