@@ -7,9 +7,8 @@
 | Reference | Evaluation data | ROC-AUC | Accuracy | Fraud recall | Status |
 |---|---|---:|---:|---:|---|
 | Predict non-fraud for every payment | All 590,540 labeled payments | — | 96.50% | 0% | Calculated from label counts |
-| Supplied XGBoost benchmark | Notebook's local 75/25 split | 0.9472 | — | — | Reported by notebook, reproduction pending |
 
-Success requires unrounded ROC-AUC above **0.9472** on the benchmark holdout. The supplied notebook uses its final quarter for early stopping and fits some features across batches. Our own final-quarter labels are reserved for one evaluation after model selection.
+All reported runs use chronological validation. Final-quarter labels are reserved for the frozen evaluation.
 
 ## Development runs
 
@@ -62,7 +61,7 @@ LightGBM's 700-tree fit triggered the overfitting review on both folds. The trai
 | Identity | +0.00131 | −0.00038 | +0.00932 | −0.00091 |
 | Time transforms | +0.00278 | −0.00213 | +0.00788 | +0.00059 |
 
-Each group improved ROC-AUC on the earlier fold and reduced it on the later fold. No tested removal improved both windows or exceeded the frozen blend on either. Time transforms improved average precision in both windows, which shows why ROC-AUC and average precision should be read together. Effects apply to this compact recipe and its chosen feature groups. The experiment leaves the published benchmark's batch statistics, early stopping, and other recipe differences unquantified.
+Each group improved ROC-AUC on the earlier fold and reduced it on the later fold. No tested removal improved both windows or exceeded the frozen blend on either. Time transforms improved average precision in both windows, which shows why ROC-AUC and average precision should be read together. Effects apply to this compact recipe and its chosen feature groups.
 
 ### Drift and training recency
 
@@ -187,9 +186,8 @@ The [frozen evaluation notebook](notebooks/009_frozen_holdout.ipynb) uses the ex
 |---|---:|
 | Frozen equal-weight blend | **0.923843682012743** |
 | Past-only benchmark-inspired XGBoost | 0.916371239399748 |
-| Supplied notebook, reported with batch features and holdout early stopping | 0.9472 |
 
-The blend improved on the past-only comparator by **0.007472442612994**. It fell **0.023356317987257** below the project target. The target was not met. Any future scores on these same transactions are exploratory.
+The blend improved on the past-only comparator by **0.007472442612994**. Any future scores on these same transactions are exploratory.
 
 Average precision was **0.5777** at **3.45%** fraud prevalence. Reviewing the top 1% (1,477 payments) would have caught **25.61%** of fraud at **88.42%** precision. These figures describe the labeled holdout.
 

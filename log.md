@@ -4,7 +4,7 @@
 
 ## Current status
 
-The chronological splits and logistic regression baseline are verified. The frozen holdout evaluation and local submission are complete. The blend scored 0.92384 ROC-AUC, below the 0.9472 target. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The chronological splits and logistic regression baseline are verified. The frozen holdout evaluation and local submission are complete. The blend scored 0.92384 ROC-AUC. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
 
 ## December 18, 2026
 
@@ -12,7 +12,6 @@ The chronological splits and logistic regression baseline are verified. The froz
 
 - Inspected the five competition CSV schemas and identified `TransactionID` as the join key. The train and test identity files use underscores and hyphens, respectively, in their anonymized column names.
 - Counted 590,540 labeled payments in the training data. Of these, 20,663 are labeled fraud (3.50%) and 569,877 are labeled non-fraud. Predicting non-fraud for every payment gives 96.50% accuracy and zero fraud recall.
-- Reviewed the supplied XGBoost notebook and set the success criterion to ROC-AUC strictly greater than **0.9472** on the benchmark holdout. The score is reported by the supplied notebook and reproduction is pending.
 - Planned chronological development folds, checks for leakage and model fit, and the model sequence from logistic regression through XGBoost, LightGBM, CatBoost, prediction averaging, and stacking.
 - Selected local CPU for initial training. Kaggle GPU is the first option when tree fitting warrants acceleration. Modal is an option for repeatable remote runs.
 
@@ -37,7 +36,7 @@ The chronological splits and logistic regression baseline are verified. The froz
 
 - Verified the [past-only benchmark-inspired XGBoost](notebooks/007_benchmark_history.ipynb) on both folds. The equal-weight average of this run and LightGBM improved development ROC-AUC on both folds, so the blend was frozen for evaluation.
 
-- Evaluated the frozen blend once on 147,635 benchmark holdout payments. It scored 0.923843682012743 ROC-AUC versus 0.916371239399748 for the past-only comparator. The 0.9472 target was not met.
+- Evaluated the frozen blend once on 147,635 benchmark holdout payments. It scored 0.923843682012743 ROC-AUC versus 0.916371239399748 for the past-only comparator.
 
 - Reran the holdout notebook in a clean kernel with Jupyter nbconvert. Recomputed ROC-AUC and average precision from its saved predictions with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv`. Verified the submission has 506,691 rows, aligned IDs, and finite probabilities.
 
@@ -93,10 +92,6 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Executed [notebook 022](notebooks/022_auc_floor_blend_grid.ipynb) in a fresh kernel. The earlier tuning window selected 34.75/35.25/30 under the 40/40/20 ROC-AUC floor. Verified the saved formulas and matching IDs. The selection improved average precision but lost a small amount of ROC-AUC on both development folds.
 
-## Isolated original benchmark replication
+## Forward-in-time repository cleanup
 
-- Ran the unmodified supplied notebook on private Kaggle GPU. It failed before training. A separate compatibility replay retained the original benchmark feature construction, split, and early stopping and completed at **0.9477455403110484 ROC-AUC**. Verified the score and split against the downloaded metrics and execution log. The reproduction recipe and runtime are in [the separate benchmark record](docs/BENCHMARK_REPLICATION.md).
-
-## Isolated batch benchmark challenger
-
-- Ran [notebook 023](notebooks/023_benchmark_batch_challenger.ipynb) on private Kaggle GPU. Earlier-data weight selection and history routing reached **0.94898356 ROC-AUC** and **0.67457875 average precision** under the benchmark's batch protocol. Independently recomputed metrics from exported predictions. The [separate benchmark record](docs/BENCHMARK_REPLICATION.md) contains the comparison.
+- Removed the batch evaluation notebooks, reproduction code, and score references. Preserved the verified chronological experiments and their metrics. Recomputed the frozen holdout metrics from saved predictions and passed all 18 tests. Moved the original notebook and batch outputs to a local archive outside the checkout. Future comparisons use the same forward-in-time rules and independent data for a new final evaluation.

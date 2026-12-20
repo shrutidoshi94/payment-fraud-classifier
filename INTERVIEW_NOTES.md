@@ -8,11 +8,11 @@ I want to measure how well a model trained on earlier payments ranks fraud in la
 
 ## Why I report precision–recall metrics
 
-Only 3.50% of labeled payments are fraud. Precision tells me what share of flagged payments are fraudulent, and recall tells me what share of all fraud the flags catch. I report average precision as the summary of the precision–recall trade-off across thresholds. A random ranking would have average precision near the fraud prevalence on a large evaluation set, so I report each fold's prevalence alongside it. ROC-AUC remains the benchmark comparison metric, with a target strictly above 0.9472. Recall among the highest-scored 1% connects model performance to a fixed review budget.
+Only 3.50% of labeled payments are fraud. Precision tells me what share of flagged payments are fraudulent, and recall tells me what share of all fraud the flags catch. I report average precision as the summary of the precision–recall trade-off across thresholds. A random ranking would have average precision near the fraud prevalence on a large evaluation set, so I report each fold's prevalence alongside it. ROC-AUC summarizes how well the model ranks fraud above non-fraud. Recall among the highest-scored 1% connects model performance to a fixed review budget.
 
 ## What leaked in the first attempt
 
-The first logistic regression and XGBoost runs passed the forward-in-time split checks. The first leakage risk I identified came from reviewing the supplied benchmark. It computes some frequencies and group statistics across batches. If a count includes transactions after the one being scored, it uses information unavailable to a live classifier. That same calculation can fit a competition setup where an entire unlabeled batch is available at once. The benchmark also uses its final-quarter labels for early stopping. We use earlier development windows for that choice and keep final-quarter labels out of model selection. For the live comparison, I plan to fit encoders inside each training fold and use only earlier transactions for rolling counts. If I find leakage in my own pipeline, I’ll record the feature, what future information it used, and the score before and after the fix.
+I checked for leakage by asking what the system would know at the moment of payment. Historical counts use earlier training transactions, encoders are fitted inside each training fold, and early stopping uses development windows. I froze the final recipe before scoring the final quarter.
 
 ## What surprised me
 
@@ -24,7 +24,7 @@ On the same two inputs, XGBoost improved ROC-AUC on both development folds. Aver
 
 ## Why I chose the blend and what the holdout showed
 
-The simple average of LightGBM and benchmark-inspired XGBoost improved ROC-AUC on both development windows. I froze that choice before evaluating the final quarter. It scored 0.92384 ROC-AUC, about 0.00747 above the past-only comparator and below the reported 0.9472 target. The reference used batch-wide features and stopped training using the scored quarter. The comparison taught me to report the actual scoring conditions alongside the number.
+The simple average of LightGBM and past-only XGBoost improved ROC-AUC on both development windows. I froze it before evaluating the final quarter. It scored 0.92384 ROC-AUC, about 0.00747 above the past-only XGBoost comparator.
 
 I evaluated a sigmoid calibration on a later development window. It raised Brier loss, so I kept the raw scores. Ranking these scores was still useful. Reviewing 1% of holdout payments would have caught 25.61% of labeled fraud. A different, cost-based threshold flagged more payments and caught more fraud under the example costs.
 

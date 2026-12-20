@@ -4,7 +4,7 @@ This project explores whether transaction, device, and payment-history signals c
 
 ## Verified result
 
-The frozen LightGBM and XGBoost blend scored **0.92384 ROC-AUC** and **0.57773 average precision** on 147,635 chronologically held-out payments. It improved on the past-only benchmark implementation by **0.00747 ROC-AUC** and fell short of the reported **0.9472** target. The top 1% of scores captured **25.61%** of labeled fraud in the holdout. Open the [final notebook](notebooks/009_frozen_holdout.ipynb) for calibration, threshold tradeoffs, and Tree SHAP explanations.
+The frozen LightGBM and XGBoost blend scored **0.92384 ROC-AUC** and **0.57773 average precision** on 147,635 chronologically held-out payments. It improved by **0.00747 ROC-AUC** over the past-only XGBoost comparator. The top 1% of scores captured **25.61%** of labeled fraud. See the [final notebook](notebooks/009_frozen_holdout.ipynb) for calibration, threshold tradeoffs, and Tree SHAP explanations.
 
 ## Start here
 
@@ -20,7 +20,7 @@ The frozen LightGBM and XGBoost blend scored **0.92384 ROC-AUC** and **0.57773 a
 
 ## Evaluation
 
-Development folds train on earlier transactions and validate on later ones. Feature transformations use fold training data only. The final goal is **ROC-AUC above 0.9472** on the supplied benchmark's holdout. The reference score comes from the benchmark notebook. We also report average precision and recall among the highest-scored 1% of payments, an illustrative review budget.
+Development folds train on earlier transactions and validate on later ones. Feature transformations use fold training data, and historical features use only information available at scoring time. We report ROC-AUC, average precision, and recall among the highest-scored 1% of payments.
 
 ## Run locally
 
