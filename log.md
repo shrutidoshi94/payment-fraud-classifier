@@ -105,3 +105,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Added a Docker Space package with a sample-payment form and a batch scoring API. Exported the notebook 001 logistic model recipe using the first 442,905 payments. The exporter read final-quarter IDs and timestamps for split checks only. Its scorer matched scikit-learn on 20 synthetic samples.
 - Verified the form, API documentation, health endpoint, and a real model request over local HTTP. Ruff and 25 tests passed. The Docker daemon was unavailable locally. Hugging Face CLI confirmed that it is signed out, so publishing the Space is pending account sign-in.
+
+## Render Free deployment
+
+- Deployed the existing FastAPI baseline at [payment-fraud-classifier.onrender.com](https://payment-fraud-classifier.onrender.com/) as a Python web service with the Free compute plan. Render installs dependencies from `deployment/space/requirements.txt`, starts Uvicorn on `$PORT`, and checks `/health`. The exported coefficients are supplied as a runtime file outside Git.
+- Verified the public form, API docs, and health check over HTTP. The hosted `POST /predict` returned `0.01977627070317063` for the fictional amount `125` and product code `W`, matching the local result. Linked the demo from the README.

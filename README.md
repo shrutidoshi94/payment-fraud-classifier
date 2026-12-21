@@ -63,6 +63,10 @@ python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
 
 ## Try the scoring demo
 
+[Open the live demo](https://payment-fraud-classifier.onrender.com/) · [Interactive API docs](https://payment-fraud-classifier.onrender.com/docs)
+
+The first request may take longer after the Render Free service has been idle.
+
 The [FastAPI demo](deployment/space/README.md) uses the amount-and-product logistic baseline from notebook 001. The evaluated ensemble requires additional transaction, identity, and history features. Enter a fictional payment on the form or send up to 100 samples to `POST /predict`.
 
 ```sh
@@ -79,4 +83,4 @@ curl -X POST http://127.0.0.1:7860/predict \
   -d '{"payments":[{"amount":125,"product_code":"W"}]}'
 ```
 
-For hosted use, create a Hugging Face **Docker Space** and upload the contents of `deployment/space/`, including the locally exported `model.json`. Upload the six files listed in the Space README. [Hugging Face Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)
+The live service uses Render Free with `deployment/space/` as its root. The fitted model is supplied at runtime, outside Git. [Render web services](https://render.com/docs/web-services)
