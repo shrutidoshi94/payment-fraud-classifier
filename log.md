@@ -117,3 +117,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 - Refit the notebook 009 recipe on the chronological training prefix and exported the exact feature schema, training-only vocabularies and frequencies, and native tree model files. Checked that frozen statistics reproduce the original feature transformation. No final-quarter features or labels were used in export.
 - Verified the local ensemble form and score endpoint with the exported files. The fictional example scored 0.291664 with one earlier payment and 0.275322 without history. Future history returned HTTP 422. The full test suite with API tests passed.
 - The private ZIP is 2,831,478 bytes, above the Render secret-file limit. The separate ensemble service is ready for deployment once private, build-accessible artifact storage is configured. The public baseline stays available during setup.
+
+## Private ensemble artifact storage
+
+- Uploaded the ensemble ZIP to the approved private Hugging Face model repository. Verified repository visibility, pinned the uploaded revision, and rebuilt the three files locally through the authenticated Render fetcher. All files matched the original bytes and all 30 tests passed.
+- Configure Render with a repository-scoped read token before publishing the ensemble endpoint. Keep the existing baseline service separate.
