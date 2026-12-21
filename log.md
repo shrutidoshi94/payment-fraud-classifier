@@ -122,3 +122,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Uploaded the ensemble ZIP to the approved private Hugging Face model repository. Verified repository visibility, pinned the uploaded revision, and rebuilt the three files locally through the authenticated Render fetcher. All files matched the original bytes and all 30 tests passed.
 - Configure Render with a repository-scoped read token before publishing the ensemble endpoint. Keep the existing baseline service separate.
+
+## Live ensemble deployment
+
+- Deployed the separate [ensemble demo](https://payment-fraud-ensemble.onrender.com/) on Render Free. The build authenticated to the private model repository and verified the bundle SHA-256 before installation. The baseline remains separately available.
+- Verified the public form, health endpoint and sample prediction. The sample scored 0.2916640329550547 with one earlier payment and 0.275322003950677 without history. A future-history request returned HTTP 422. Linked the verified demo and API documentation in the README.

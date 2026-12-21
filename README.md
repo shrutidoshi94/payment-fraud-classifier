@@ -2,7 +2,7 @@
 
 I built a model that ranks online payments by fraud risk so a review team can investigate the riskiest ones first. The IEEE-CIS dataset contains **590,540 labeled payments**, with **3.50%** labeled as fraud. I used chronological validation and built history features from earlier training transactions to approximate live scoring.
 
-[Open the live demo](https://payment-fraud-classifier.onrender.com/) · [Interactive API docs](https://payment-fraud-classifier.onrender.com/docs)
+[Live ensemble demo](https://payment-fraud-ensemble.onrender.com/) · [Ensemble API docs](https://payment-fraud-ensemble.onrender.com/docs) · [Two-input baseline demo](https://payment-fraud-classifier.onrender.com/)
 
 ## What the model achieved
 
@@ -100,6 +100,8 @@ Open `http://127.0.0.1:7860/` for the form or `/docs` for the API. [Demo source 
 
 The live service uses Render Free with `deployment/space/` as its root. The fitted model is supplied at runtime, outside Git. [Render web services](https://render.com/docs/web-services)
 
-### Try the full ensemble locally
+### Try the full ensemble
 
-The [history-aware ensemble demo](deployment/ensemble/README.md) accepts a fictional payment and strictly earlier transactions. It rebuilds history features with the frozen model’s training vocabularies. The public Render link above still serves the two-input baseline.
+The [live ensemble](https://payment-fraud-ensemble.onrender.com/) accepts fictional payments with strictly earlier transaction history. It builds history features from the supplied rows and uses frozen, training-fitted category vocabularies and frequencies. The built-in sample returned a **29.17%** score with one earlier payment and **27.53%** without history. The live endpoint rejects history at or after the payment timestamp.
+
+See the [ensemble setup](deployment/ensemble/README.md) for local reproduction and hosting details.
