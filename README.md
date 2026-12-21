@@ -60,3 +60,23 @@ Run notebook **009** from a clean kernel to generate the holdout predictions and
 ```sh
 python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
 ```
+
+## Try the scoring demo
+
+The [FastAPI demo](deployment/space/README.md) uses the amount-and-product logistic baseline from notebook 001. The evaluated ensemble requires additional transaction, identity, and history features. Enter a fictional payment on the form or send up to 100 samples to `POST /predict`.
+
+```sh
+python -m pip install -r deployment/space/requirements.txt
+python -m scripts.export_demo_model
+python -m uvicorn deployment.space.app:app --host 127.0.0.1 --port 7860
+```
+
+Open `http://127.0.0.1:7860/` for the form or `/docs` for the API.
+
+```sh
+curl -X POST http://127.0.0.1:7860/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"payments":[{"amount":125,"product_code":"W"}]}'
+```
+
+For hosted use, create a Hugging Face **Docker Space** and upload the contents of `deployment/space/`, including the locally exported `model.json`. Upload the six files listed in the Space README. [Hugging Face Docker Spaces](https://huggingface.co/docs/hub/spaces-sdks-docker)

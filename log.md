@@ -100,3 +100,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Reworked the README around the frozen holdout result, the review-budget example, and a visual split diagram. Reused the final notebook's precision–recall and calibration chart. Verified the review counts against saved predictions and checked the documentation links. Moved contributor role guides under `docs/agents/` and updated the interview notes before moving them outside the checkout.
 - Keep the README linked to verified results. Any new final comparison needs an independent evaluation period.
+
+## FastAPI portfolio demo
+
+- Added a Docker Space package with a sample-payment form and a batch scoring API. Exported the notebook 001 logistic model recipe using the first 442,905 payments. The exporter read final-quarter IDs and timestamps for split checks only. Its scorer matched scikit-learn on 20 synthetic samples.
+- Verified the form, API documentation, health endpoint, and a real model request over local HTTP. Ruff and 25 tests passed. The Docker daemon was unavailable locally. Hugging Face CLI confirmed that it is signed out, so publishing the Space is pending account sign-in.
