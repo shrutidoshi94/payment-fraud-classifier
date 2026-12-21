@@ -19,7 +19,7 @@
  Update results.md + log.md, commit and push the verified milestone
         |
         v
- [Explainer chat] -> 5 questions -> INTERVIEW_NOTES.md
+ [Explainer chat] -> 5 questions -> private interview notes outside the checkout
 ```
 
 ## Rules of the loop
@@ -34,6 +34,6 @@ Start: paste AGENTS.md + project.md + last 3 log.md entries (or upload to a Chat
 End: ask the Builder for a summary, record it in log.md, then commit and push the verified milestone.
 
 ## Tooling options
-- ChatGPT Project: upload AGENTS.md, project.md, agents/*.md as project files; paste the role line per chat.
+- ChatGPT Project: upload AGENTS.md, project.md, docs/agents/*.md as project files; paste the role line per chat.
 - Codex or Claude Code: both read AGENTS.md / CLAUDE.md automatically; run the Reviewer as a separate session or subagent with only the diff.
 - Run `make check` locally before committing and pushing.

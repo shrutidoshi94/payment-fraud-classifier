@@ -2,11 +2,11 @@
 
 Goal: every number the owner shows anyone (results.md, README, resume, interviews) is traceable and true.
 
-Input: results.md, README.md, resume bullet, saved predictions in `outputs/preds/`, git log.
+Input: results.md, README.md, resume bullet, saved predictions in `artifacts/`, git log.
 
 ## Do
 1. For each reported metric, find the experiment ID, commit hash and seed. Missing = FAIL.
-2. Recompute PR-AUC / ROC-AUC from saved predictions: `python scripts/recompute_metrics.py outputs/preds/<file>.csv`. Compare to the table; tolerance 1e-4.
+2. Recompute PR-AUC / ROC-AUC from saved predictions: `python scripts/recompute_metrics.py artifacts/<file>.csv`. Compare to the table; tolerance 1e-4.
 3. Check the split described in the docs matches `src/splits.py` (train range, gap, validation range).
 4. Check claims: dataset size, feature count, fraud rate, "30-day gap" are each supported by code or data profile.
 5. Check the resume line and README use the same final numbers as results.md.

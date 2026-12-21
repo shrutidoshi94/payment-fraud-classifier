@@ -1,30 +1,51 @@
-# IEEE-CIS payment fraud classifier
+# Payment fraud detection with forward-in-time validation
 
-This project explores whether transaction, device, and payment-history signals can rank fraudulent online payments. Of 590,540 labeled payments, 20,663 (3.50%) are labeled fraud. Predicting every payment as legitimate would yield 96.50% accuracy and catch zero fraud.
+I built a model that ranks online payments by fraud risk so a review team can investigate the riskiest ones first. The IEEE-CIS dataset contains **590,540 labeled payments**, with **3.50%** labeled as fraud. I used chronological validation and built history features from earlier training transactions to approximate live scoring.
 
-## Verified result
+## What the model achieved
 
-The frozen LightGBM and XGBoost blend scored **0.92384 ROC-AUC** and **0.57773 average precision** on 147,635 chronologically held-out payments. It improved by **0.00747 ROC-AUC** over the past-only XGBoost comparator. The top 1% of scores captured **25.61%** of labeled fraud. See the [final notebook](notebooks/009_frozen_holdout.ipynb) for calibration, threshold tradeoffs, and Tree SHAP explanations.
-
-## Start here
-
-| Document | What you'll find |
+| Frozen holdout result | What it means |
 |---|---|
-| [Exploratory data analysis](notebooks/000_exploratory_data_analysis.ipynb) | Executed checks and charts for transaction volume, fraud prevalence, payment amount, identity coverage, and missingness |
-| [Logistic regression baseline](notebooks/001_logistic_regression.ipynb) | Executed baseline with two chronological folds and precision–recall curves |
-| [LightGBM history experiment](notebooks/005_lightgbm_history.ipynb) | Executed development comparison with training-only history features |
-| [Results](results.md) | Verified scores, evaluation splits, and links to each run |
-| [Project plan](project.md) | Model roadmap, leakage rules, and final evaluation protocol |
-| [Progress log](log.md) | Completed work and the next open milestone |
-| [Interview notes](INTERVIEW_NOTES.md) | Why the project uses time splits, precision–recall metrics, and training-only features |
+| **0.92384 ROC-AUC** | The LightGBM–XGBoost blend improved ranking by **0.00747** over the past-only XGBoost comparator. |
+| **0.57773 average precision** | Summarizes precision and recall across thresholds. Fraud prevalence in this holdout was **3.45%**. |
+| **25.61% fraud recall at a 1% review budget** | Reviewing the top **1,477** scores would have surfaced **1,306 of 5,100** labeled fraud cases at **88.42% precision**. |
 
-## Evaluation
+These results come from **147,635 later payments**. The model, feature recipe, and decision policy were frozen before evaluation. [Final evaluation notebook](notebooks/009_frozen_holdout.ipynb)
 
-Development folds train on earlier transactions and validate on later ones. Feature transformations use fold training data, and historical features use only information available at scoring time. We report ROC-AUC, average precision, and recall among the highest-scored 1% of payments.
+![Final holdout precision–recall curve and probability calibration plot](docs/figures/holdout-evaluation.png)
 
-## Run locally
+The selected probability scale retained the raw scores, so the two calibration curves overlap.
 
-Use Python 3.12 or 3.13. Download the five CSVs from the [IEEE-CIS Fraud Detection competition](https://www.kaggle.com/competitions/ieee-fraud-detection/data) and put them in `ieee-fraud-detection-data/`. Keep the raw dataset and credentials local.
+## How I validated it
+
+```mermaid
+flowchart LR
+    A["Earliest 50%<br/>Train fold 1"] --> B["50% to 62.5%<br/>Validate fold 1"]
+    B --> C["62.5% to 75%<br/>Validate fold 2"]
+    C --> D["Final 25%<br/>Evaluate frozen blend"]
+```
+
+Fold 2 trains on the first two blocks. Encoders and aggregates are fitted inside each training window, and history features exclude transactions at or after the payment being scored.
+
+- **Baseline.** Started with logistic regression on amount and product code, then compared boosted trees on chronological folds.
+- **Features.** Tested prior card, address, email, and customer-proxy activity. Feature ablations reversed direction across windows, so I checked improvements across both folds.
+- **Model choice.** Averaged LightGBM and past-only XGBoost. Later development-only runs tested specialist routing, calibration, and blend weights.
+
+## Explore the project
+
+| Open | What you'll find |
+|---|---|
+| [Data exploration](notebooks/000_exploratory_data_analysis.ipynb) | Charts for fraud prevalence, time drift, identity coverage, and missingness |
+| [First model](notebooks/001_logistic_regression.ipynb) | A small reproducible baseline and precision–recall curves |
+| [Final evaluation](notebooks/009_frozen_holdout.ipynb) | Holdout metrics, review thresholds, calibration, and Tree SHAP |
+| [Experiment results](results.md) | Per-fold metrics and links to development notebooks |
+| [Evaluation protocol](project.md) and [progress log](log.md) | Split rules, verification checks, and experiment decisions |
+
+Shared model and split code lives in `src/`, tests in `tests/`, and run utilities in `scripts/`. [Contributor workflow](docs/WORKFLOW.md)
+
+## Reproduce locally
+
+Use Python 3.12 or 3.13. Place the five [IEEE-CIS competition CSVs](https://www.kaggle.com/competitions/ieee-fraud-detection/data) in `ieee-fraud-detection-data/`.
 
 ```sh
 python -m venv .venv
@@ -34,4 +55,8 @@ make check
 jupyter notebook notebooks/
 ```
 
-Open a notebook and run it from a clean kernel. Each experiment has its own notebook and declares its inputs and settings. Shared split and pipeline code lives in `src/`, checks in `tests/`, and run utilities in `scripts/`. Generated models and predictions belong in the Git-ignored `artifacts/` directory. Run 009 writes the submission to `artifacts/009/submission.csv`. Recompute the holdout scores with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv` after executing that notebook. See the [local workflow](docs/WORKFLOW.md) for verification and milestone commits.
+Run notebook **009** from a clean kernel to generate the holdout predictions and submission file under the Git-ignored `artifacts/009/` directory. Recompute the reported ranking metrics with:
+
+```sh
+python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
+```

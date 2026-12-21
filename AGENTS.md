@@ -3,7 +3,7 @@
 ## Start here
 
 - Work in this local checkout. Read [project.md](project.md) for the evaluation protocol and [log.md](log.md) for the next open milestone.
-- Read [results.md](results.md) before comparing models. Use [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md) to capture decisions the project owner can explain in an interview.
+- Read [results.md](results.md) before comparing models. Use the private interview notes outside this checkout to capture decisions the project owner can explain in an interview.
 
 ## Experiments
 

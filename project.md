@@ -11,7 +11,7 @@ Of the 590,540 labeled payments, 20,663 are marked as fraud (3.50%). Predicting 
 - Never evaluate on a random split. All validation, including inner folds for stacking and early stopping, is forward-in-time.
 - Fit encoders, scalers, and aggregations on training data only. Within each fold, compute training-row history using strictly earlier training transactions. Build validation features from eligible training history only and keep validation rows out of aggregate updates.
 - Set and log a random seed in every experiment, including the baseline and each model or ensemble comparison.
-- Explain each change in plain language. Record what changed, why it might help, and what the results showed so you can defend the decision in an interview. Capture key decisions in [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md).
+- Explain each change in plain language. Record what changed, why it might help, and what the results showed so you can defend the decision in an interview. Capture key decisions in the private interview notes outside this checkout.
 
 ## Local work and GitHub
 
@@ -22,7 +22,7 @@ Work in the local payment-fraud-classifier checkout. Commit and push coherent ch
 - Add a test or executable sanity check for every pipeline step. Check the input schema and unique transaction IDs when loading, row counts and keys when joining, and disjoint IDs plus `max(train.TransactionDT) < min(validation.TransactionDT)` for each split. Check training-only feature fitting and history cutoffs, score alignment and finiteness, and submission IDs and order. Stop and fix failed checks before recording the run as verified.
 - After each session, rerun the changed code from a clean notebook kernel or a fresh script process. Use the saved configuration and seed. Compare the resulting split, row counts, and metrics with the recorded result. Record the command or notebook, what was checked, and any differences in [log.md](log.md). Mark externally reported scores as such until reproduced.
 - Personally rerun the code that produced any result you plan to present. Use the saved instructions to reproduce it and check the output against [results.md](results.md).
-- At the end of each session, explain the change aloud without looking at the code. Cover what changed, why you chose it, how you verified it, and what the results showed. If you get stuck, ask for a walkthrough and try the explanation again. Capture the explanation in [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md).
+- At the end of each session, explain the change aloud without looking at the code. Cover what changed, why you chose it, how you verified it, and what the results showed. If you get stuck, ask for a walkthrough and try the explanation again. Capture the explanation in the private interview notes outside this checkout.
 
 ## Portfolio milestones
 
@@ -35,7 +35,7 @@ Work in the local payment-fraud-classifier checkout. Commit and push coherent ch
 - [x] **Explainability.** Use SHAP on the selected model for a global summary and a few flagged or missed transactions. Describe which features influenced each prediction. If an ensemble wins, explain its combination rule and identify which constituent model each SHAP plot explains.
 - [x] **Polish.** Write a README with the problem, setup, reproducible training and scoring commands, and verified results. Generate the submission file. An inference API or demo is optional after the reproducible workflow is complete.
 
-Start each session at the first open milestone. Record completed work in [log.md](log.md), measured scores in [results.md](results.md), and plain-language decisions in [INTERVIEW_NOTES.md](INTERVIEW_NOTES.md).
+Start each session at the first open milestone. Record completed work in [log.md](log.md), measured scores in [results.md](results.md), and plain-language decisions in the private interview notes outside this checkout.
 
 ## Project structure
 

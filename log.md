@@ -95,3 +95,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 ## Forward-in-time repository cleanup
 
 - Removed the batch evaluation notebooks, reproduction code, and score references. Preserved the verified chronological experiments and their metrics. Recomputed the frozen holdout metrics from saved predictions and passed all 18 tests. Moved the original notebook and batch outputs to a local archive outside the checkout. Future comparisons use the same forward-in-time rules and independent data for a new final evaluation.
+
+## Portfolio organization
+
+- Reworked the README around the frozen holdout result, the review-budget example, and a visual split diagram. Reused the final notebook's precision–recall and calibration chart. Verified the review counts against saved predictions and checked the documentation links. Moved contributor role guides under `docs/agents/` and updated the interview notes before moving them outside the checkout.
+- Keep the README linked to verified results. Any new final comparison needs an independent evaluation period.
