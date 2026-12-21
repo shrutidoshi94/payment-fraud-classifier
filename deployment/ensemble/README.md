@@ -1,6 +1,6 @@
 # Past-only ensemble demo
 
-This separate FastAPI app serves the frozen 50/50 LightGBM–XGBoost recipe from notebook 009. It accepts a fictional target payment and up to 250 earlier transactions, with optional raw IEEE-CIS-style feature values. Use elapsed seconds on the same reference clock as the training data. The example endpoint provides a sample after the training cutoff.
+This separate FastAPI app serves the frozen 50/50 LightGBM–XGBoost recipe from notebook 009. It accepts a fictional target payment and up to 250 earlier transactions, with optional raw IEEE-CIS-style feature values. Use elapsed seconds on the same reference clock as the training data. The example endpoint provides a sample after the training cutoff. The browser form offers field help, optional earlier-payment rows, and input limits. The API still accepts JSON for programmatic use.
 
 The API rejects future and same-time history, repeated IDs, and label fields. It computes counts, means, and recency from supplied earlier rows, using training-fitted vocabularies and frequency tables. Requests do not update stored history. Anonymized source features such as V columns cannot be inferred from amount or card fields and are missing unless explicitly supplied. Scores from sparse fictional inputs are demonstration outputs. Notebook 009's holdout score was measured with its research inputs and training history.
 

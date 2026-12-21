@@ -1,47 +1,228 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Payment fraud ensemble</title>
 <style>
-body{margin:0;background:#eef4f2;color:#152f2b;font:17px/1.5 system-ui}
-main{max-width:780px;margin:48px auto;padding:0 20px}
-textarea{box-sizing:border-box;width:100%;min-height:310px;font:14px/1.5 monospace;padding:14px;border:1px solid #889f98;border-radius:10px}
-button{padding:10px 16px;color:white;background:#075f50;border:0;border-radius:8px;font:inherit;cursor:pointer}
-output{display:block;margin-top:12px;font-weight:650}a{color:#075f50}
+:root{color-scheme:light;background:#edf4f1;color:#15322c;font:16px/1.5 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}main{max-width:980px;margin:clamp(24px,6vw,76px) auto;padding:0 20px}
+h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.045em;line-height:1.08;margin:0 0 12px}
+h2,legend{font-size:1.15rem;font-weight:700;margin:0}p{color:#39564e;margin:0 0 16px}a{color:#07594b}
+fieldset{min-width:0;margin:0;border:1px solid #c6d8d1;background:#fff;border-radius:16px;padding:20px}
+legend{padding:0 7px}.section-head,.actions,.row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.section-head{margin:26px 0 8px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
+.field-head{display:flex;align-items:center;gap:6px;min-height:26px}label{font-size:.91rem;font-weight:650}
+input,select{width:100%;padding:9px 10px;border:1px solid #8ba69b;border-radius:7px;background:#fff;color:inherit;font:inherit}
+input:focus,select:focus,button:focus-visible{outline:2px solid #008471;outline-offset:2px}
+.info{position:relative}.info summary{list-style:none;border:1px solid #729187;color:#07594b;border-radius:50%;width:19px;height:19px;text-align:center;font:700 12px/17px system-ui;cursor:pointer}
+.info summary::-webkit-details-marker{display:none}.info p{position:absolute;z-index:2;top:22px;left:0;min-width:190px;max-width:230px;width:max-content;padding:9px 12px;background:#eff7f3;border:1px solid #a8c5b9;border-radius:8px;box-shadow:0 4px 12px #15322c22;color:#15322c;font-size:.83rem}
+.history-row{margin-bottom:12px}.row-head{margin:0 0 12px}.row-head strong{font-size:.92rem}
+button{border:1px solid #07594b;background:#07594b;color:#fff;padding:9px 14px;cursor:pointer;border-radius:8px;font:inherit;font-weight:650}
+button.secondary{background:#fff;color:#07594b}button:disabled{opacity:.65;cursor:default}
+.actions{justify-content:flex-start;margin-top:20px}output{display:block;margin-top:15px;font-weight:650}output:empty{display:none}
+footer{margin-top:24px}@media(max-width:510px){.fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.info p{position:static;margin:4px 0}.field-head{flex-wrap:wrap}fieldset{padding:14px}}
 </style>
+</head>
+<body>
 <main>
 <h1>Score a payment with its history</h1>
-<p>Try a fictional payment and edit the earlier transactions. The ensemble uses frozen encodings and builds history features from the rows you supply. Missing inputs are treated as unknown.</p>
-<form>
-<label for="sample">Sample payment and earlier history</label>
-<textarea id="sample" required spellcheck="false"></textarea>
-<button type="submit">Score payment</button>
-<output role="status"></output>
+<p>Use fictional values. Optional fields can be left blank. The model builds history features only from payments that occurred earlier.</p>
+<form id="scoring">
+<fieldset><legend>Payment to score</legend><div class="fields" id="payment"></div></fieldset>
+<div class="section-head"><h2>Earlier payments <span id="history-count"></span></h2><button id="add-history" type="button" class="secondary">Add earlier payment</button></div>
+<p>History is optional. Each earlier payment needs a unique ID and a timestamp before the payment to score.</p>
+<div id="history"></div>
+<div class="actions"><button id="submit" type="submit">Score payment</button><button id="sample" type="button" class="secondary">Load sample</button></div>
+<output role="status" aria-live="polite"></output>
 </form>
-<p><a href="/docs">API documentation</a></p>
+<footer><a href="/docs">API documentation</a></footer>
 </main>
 <script>
-const input = document.querySelector('textarea');
+const fields = [
+  {key:'transaction_id', label:'Transaction ID', limit:16, required:true, help:'A fictional identifier for this payment. Use a unique whole number of up to 16 digits, at most 9,007,199,254,740,991.'},
+  {key:'elapsed_seconds', label:'Elapsed seconds', limit:16, required:true, help:'Time in seconds on the dataset’s reference clock. Use up to 16 digits. Earlier rows must have smaller values than the payment to score.'},
+  {key:'amount', label:'Payment amount', limit:11, decimal:true, required:true, help:'The amount of the fictional payment. Enter a positive number up to 1,000,000 with up to three decimal places.'},
+  {key:'product_code', label:'Product code', required:true, options:['C','H','R','S','W'], help:'The anonymized product category in IEEE-CIS. Select one of the five dataset codes.'},
+  {key:'card1', label:'Card code (card1)', limit:5, help:'An anonymized card attribute. Enter up to five digits and reuse the same fictional code for related payments. Never enter a card number.'},
+  {key:'addr1', label:'Billing region (addr1)', limit:3, help:'An anonymized billing region code of up to three digits. Use the same code for payments with a matching region. Leave blank if unknown.'},
+  {key:'D1', label:'Day offset (D1)', limit:5, help:'An anonymized day offset used with the card and region to estimate a customer history key. Use up to five digits or leave blank.'},
+];
+const MAX_HISTORY = 250;
+const MAX_SAFE = Number.MAX_SAFE_INTEGER;
+const form = document.querySelector('#scoring');
+const payment = document.querySelector('#payment');
+const history = document.querySelector('#history');
+const add = document.querySelector('#add-history');
 const output = document.querySelector('output');
-const form = document.querySelector('form');
-(async () => {
+const submit = document.querySelector('#submit');
+const sample = document.querySelector('#sample');
+let nextRow = 1;
+
+function makeField(spec, prefix, values) {
+  const field = document.createElement('div');
+  const heading = document.createElement('div');
+  heading.className = 'field-head';
+  const label = document.createElement('label');
+  const name = prefix + '-' + spec.key;
+  label.htmlFor = name;
+  label.textContent = spec.label;
+  const info = document.createElement('details');
+  info.className = 'info';
+  const toggle = document.createElement('summary');
+  toggle.textContent = 'i';
+  toggle.setAttribute('aria-label', 'About ' + spec.label);
+  const help = document.createElement('p');
+  help.textContent = spec.help;
+  help.id = name + '-help';
+  info.append(toggle, help);
+  heading.append(label, info);
+  const input = document.createElement(spec.options ? 'select' : 'input');
+  input.id = name;
+  input.name = spec.key;
+  input.required = !!spec.required;
+  input.setAttribute('aria-describedby', help.id);
+  if (spec.options) {
+    input.add(new Option('Select a code', ''));
+    for (const value of spec.options) input.add(new Option(value, value));
+  } else {
+    input.type = 'text';
+    input.inputMode = spec.decimal ? 'decimal' : 'numeric';
+    input.maxLength = spec.limit;
+    input.pattern = spec.decimal ? '[0-9]{1,7}(\\.[0-9]{1,3})?' : '[0-9]{1,' + spec.limit + '}';
+    input.title = spec.help;
+  }
+  input.value = values[spec.key] ?? values.features?.[spec.key] ?? '';
+  field.append(heading, input);
+  return field;
+}
+
+function fillFields(container, prefix, values) {
+  container.replaceChildren(...fields.map(spec => makeField(spec, prefix, values)));
+}
+
+function updateHistory() {
+  [...history.children].forEach((row, index) => {
+    const title = 'Earlier payment ' + (index + 1);
+    row.querySelector('legend').textContent = title;
+    row.querySelector('button').setAttribute('aria-label', 'Remove ' + title.toLowerCase());
+  });
+  document.querySelector('#history-count').textContent = '(' + history.children.length + ')';
+  add.disabled = history.children.length >= MAX_HISTORY;
+}
+
+function addHistory(values = {}) {
+  if (history.children.length >= MAX_HISTORY) return;
+  const row = document.createElement('fieldset');
+  row.className = 'history-row';
+  const legend = document.createElement('legend');
+  const head = document.createElement('div');
+  head.className = 'row-head';
+  const remove = document.createElement('button');
+  remove.className = 'secondary';
+  remove.type = 'button';
+  remove.textContent = 'Remove';
+  remove.addEventListener('click', () => { row.remove(); clearValidation(); updateHistory(); add.focus(); });
+  head.append(remove);
+  const inputs = document.createElement('div');
+  inputs.className = 'fields';
+  fillFields(inputs, 'history-' + nextRow++, values);
+  row.append(legend, head, inputs);
+  history.append(row);
+  updateHistory();
+  return row;
+}
+
+function readRow(container) {
+  const result = {features:{}};
+  for (const spec of fields) {
+    const input = container.querySelector('[name="' + spec.key + '"]');
+    const value = input.value;
+    if (!value) continue;
+    if (spec.options) result[spec.key] = value;
+    else {
+      const number = Number(value);
+      const isAmount = spec.key === 'amount';
+      if (isAmount && (number <= 0 || number > 1000000)) {
+        input.setCustomValidity('Enter an amount greater than zero and at most 1,000,000.');
+      } else if (!isAmount && (!Number.isSafeInteger(number) || number < 0 || number > MAX_SAFE)) {
+        input.setCustomValidity('Enter a whole number between zero and 9,007,199,254,740,991.');
+      }
+      if (!input.reportValidity()) return null;
+      if (spec.required) result[spec.key] = number;
+      else result.features[spec.key] = number;
+    }
+  }
+  return result;
+}
+
+function readRequest() {
+  const target = readRow(payment);
+  if (!target) return null;
+  const earlier = [];
+  const ids = new Set([target.transaction_id]);
+  for (const row of history.children) {
+    const record = readRow(row);
+    if (!record) return null;
+    if (record.elapsed_seconds >= target.elapsed_seconds) {
+      const input = row.querySelector('[name=elapsed_seconds]');
+      input.setCustomValidity('Enter a timestamp earlier than the payment to score.');
+      input.reportValidity();
+      return null;
+    }
+    if (ids.has(record.transaction_id)) {
+      const input = row.querySelector('[name=transaction_id]');
+      input.setCustomValidity('Use a different transaction ID for every payment.');
+      input.reportValidity();
+      return null;
+    }
+    ids.add(record.transaction_id);
+    earlier.push(record);
+  }
+  return {payment:target, earlier_history:earlier};
+}
+
+function clearValidation() {
+  form.querySelectorAll('input,select').forEach(input => input.setCustomValidity(''));
+  output.textContent = '';
+}
+form.addEventListener('input', clearValidation);
+add.addEventListener('click', () => addHistory()?.querySelector('input').focus());
+async function loadSample() {
+  sample.disabled = true;
   try {
     const response = await fetch('/example');
-    if (!response.ok) throw new Error('The ensemble model is unavailable.');
-    input.value = JSON.stringify(await response.json(), null, 2);
+    if (!response.ok) throw new Error('The sample is temporarily unavailable. You can still enter values manually.');
+    const data = await response.json();
+    fillFields(payment, 'payment', data.payment);
+    history.replaceChildren();
+    data.earlier_history.forEach(addHistory);
+    updateHistory();
+    output.textContent = '';
   } catch (error) { output.textContent = error.message; }
-})();
+  finally { sample.disabled = false; }
+}
+sample.addEventListener('click', loadSample);
+fillFields(payment, 'payment', {});
+updateHistory();
+loadSample();
+
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  const payload = readRequest();
+  if (!payload) return;
+  submit.disabled = true;
   output.textContent = 'Scoring…';
   try {
     const response = await fetch('/predict', {
-      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(JSON.parse(input.value))
+      method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
     });
     const data = await response.json();
     if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail :
       (Array.isArray(data.detail) ? data.detail.map(item => item.msg).join(' ') : 'Scoring failed.'));
     output.textContent = 'Fraud score: ' + (100 * data.fraud_score).toFixed(2) + '% · Earlier payments: ' + data.history_rows;
   } catch (error) { output.textContent = error.message; }
+  finally { submit.disabled = false; }
 });
 </script>
+</body>
 </html>

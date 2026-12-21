@@ -127,3 +127,7 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Deployed the separate [ensemble demo](https://payment-fraud-ensemble.onrender.com/) on Render Free. The build authenticated to the private model repository and verified the bundle SHA-256 before installation. The baseline remains separately available.
 - Verified the public form, health endpoint and sample prediction. The sample scored 0.2916640329550547 with one earlier payment and 0.275322003950677 without history. A future-history request returned HTTP 422. Linked the verified demo and API documentation in the README.
+
+## Ensemble form inputs
+
+- Replaced the browser JSON editor with labeled payment fields, per-field help, and removable prior-payment rows. Added character, length, range, duplicate-ID, and earlier-timestamp checks while preserving the JSON API. Checked JavaScript syntax and ran all 30 tests. Verify the public form and prediction after Render rebuilds.
