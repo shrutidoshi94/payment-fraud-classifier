@@ -74,13 +74,30 @@ def historical_pair(train, valid, keys):
     return train_summary[columns], valid_summary[columns]
 
 
-def prepare_pair(train, valid, feature_set):
-    assert train[TIME].max() < valid[TIME].min()
+HISTORY_FREQUENCY_COLUMNS = ("card1", "card2", "addr1", "P_emaildomain", "R_emaildomain", "DeviceInfo")
+
+
+def fit_history_statistics(train):
+    """Capture vocabulary order and frequency tables for consistent inference."""
+    return {
+        "categories": {
+            name: train[name].dropna().unique().tolist()
+            for name in train.drop(columns=[ID, TARGET], errors="ignore").select_dtypes(exclude="number")
+        },
+        "frequencies": {
+            name: list(train[name].value_counts(normalize=True).items())
+            for name in HISTORY_FREQUENCY_COLUMNS
+        },
+    }
+
+
+def prepare_pair(train, valid, feature_set, *, statistics=None):
+    assert train.empty or train[TIME].max() < valid[TIME].min()
     assert set(train[ID]).isdisjoint(valid[ID])
     if feature_set == "basic":
         columns = ["TransactionAmt", "ProductCD"]
     else:
-        columns = train.columns.drop([ID, TARGET])
+        columns = train.columns.drop([ID, TARGET], errors="ignore")
     x_train, x_valid = train[columns].copy(), valid[columns].copy()
     if feature_set in {"history", "uid"}:
         for x in (x_train, x_valid):
@@ -111,12 +128,17 @@ def prepare_pair(train, valid, feature_set):
                 source["amount_minus_uid_history"] = (
                     source["TransactionAmt"] - source["uid_prior_mean"]
                 )
-        for column in ("card1", "card2", "addr1", "P_emaildomain", "R_emaildomain", "DeviceInfo"):
-            frequencies = train[column].value_counts(normalize=True)
+        for column in HISTORY_FREQUENCY_COLUMNS:
+            frequencies = (train[column].value_counts(normalize=True) if statistics is None
+                           else dict(statistics["frequencies"][column]))
             x_train[f"{column}_frequency"] = train[column].map(frequencies)
             x_valid[f"{column}_frequency"] = valid[column].map(frequencies)
-    for column in x_train.select_dtypes(exclude="number"):
-        categories = pd.Index(x_train[column].dropna().unique())
+    vocabularies = (statistics["categories"] if statistics is not None else {
+        column: x_train[column].dropna().unique()
+        for column in x_train.select_dtypes(exclude="number")
+    })
+    for column, vocabulary in vocabularies.items():
+        categories = pd.Index(vocabulary)
         x_train[column] = categories.get_indexer(x_train[column])
         x_valid[column] = categories.get_indexer(x_valid[column])
     assert x_train.columns.equals(x_valid.columns) and TARGET not in x_train

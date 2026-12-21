@@ -1,0 +1,7 @@
+-r ../space/requirements.txt
+numpy
+pandas
+scikit-learn
+lightgbm
+xgboost-cpu; platform_system == "Linux"
+xgboost; platform_system != "Linux"

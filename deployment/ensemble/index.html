@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payment fraud ensemble</title>
+<style>
+body{margin:0;background:#eef4f2;color:#152f2b;font:17px/1.5 system-ui}
+main{max-width:780px;margin:48px auto;padding:0 20px}
+textarea{box-sizing:border-box;width:100%;min-height:310px;font:14px/1.5 monospace;padding:14px;border:1px solid #889f98;border-radius:10px}
+button{padding:10px 16px;color:white;background:#075f50;border:0;border-radius:8px;font:inherit;cursor:pointer}
+output{display:block;margin-top:12px;font-weight:650}a{color:#075f50}
+</style>
+<main>
+<h1>Score a payment with its history</h1>
+<p>Try a fictional payment and edit the earlier transactions. The ensemble uses frozen encodings and builds history features from the rows you supply. Missing inputs are treated as unknown.</p>
+<form>
+<label for="sample">Sample payment and earlier history</label>
+<textarea id="sample" required spellcheck="false"></textarea>
+<button type="submit">Score payment</button>
+<output role="status"></output>
+</form>
+<p><a href="/docs">API documentation</a></p>
+</main>
+<script>
+const input = document.querySelector('textarea');
+const output = document.querySelector('output');
+const form = document.querySelector('form');
+(async () => {
+  try {
+    const response = await fetch('/example');
+    if (!response.ok) throw new Error('The ensemble model is unavailable.');
+    input.value = JSON.stringify(await response.json(), null, 2);
+  } catch (error) { output.textContent = error.message; }
+})();
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  output.textContent = 'Scoring…';
+  try {
+    const response = await fetch('/predict', {
+      method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(JSON.parse(input.value))
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(typeof data.detail === 'string' ? data.detail :
+      (Array.isArray(data.detail) ? data.detail.map(item => item.msg).join(' ') : 'Scoring failed.'));
+    output.textContent = 'Fraud score: ' + (100 * data.fraud_score).toFixed(2) + '% · Earlier payments: ' + data.history_rows;
+  } catch (error) { output.textContent = error.message; }
+});
+</script>
+</html>

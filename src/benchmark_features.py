@@ -60,9 +60,9 @@ def _prior_customer_means(train, valid, keys, columns):
     return earlier.to_numpy(dtype="float32"), later.to_numpy(dtype="float32")
 
 
-def benchmark_pair(train, valid):
+def benchmark_pair(train, valid, *, statistics=None):
     train, valid = map(add_benchmark_keys, (train, valid))
-    x_train, x_valid = prepare_pair(train, valid, "history")
+    x_train, x_valid = prepare_pair(train, valid, "history", statistics=statistics)
     keys = ["card1", "addr1", "origin_day"]
     prior_train, prior_valid = historical_pair(train, valid, keys)
     for metric in prior_train:

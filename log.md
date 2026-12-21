@@ -111,3 +111,9 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 - Deployed the existing FastAPI baseline at [payment-fraud-classifier.onrender.com](https://payment-fraud-classifier.onrender.com/) as a Python web service with the Free compute plan. Render installs dependencies from `deployment/space/requirements.txt`, starts Uvicorn on `$PORT`, and checks `/health`. The exported coefficients are supplied as a runtime file outside Git.
 - Verified the public form, API docs, and health check over HTTP. The hosted `POST /predict` returned `0.01977627070317063` for the fictional amount `125` and product code `W`, matching the local result. Linked the demo from the README.
 - Moved the live demo and API documentation links near the top of the README and added a hosted API example. Retested the example over HTTPS and verified the documented response. For future demo changes, verify the public endpoint before updating the example.
+
+## History-aware ensemble serving
+
+- Refit the notebook 009 recipe on the chronological training prefix and exported the exact feature schema, training-only vocabularies and frequencies, and native tree model files. Checked that frozen statistics reproduce the original feature transformation. No final-quarter features or labels were used in export.
+- Verified the local ensemble form and score endpoint with the exported files. The fictional example scored 0.291664 with one earlier payment and 0.275322 without history. Future history returned HTTP 422. The full test suite with API tests passed.
+- The private ZIP is 2,831,478 bytes, above the Render secret-file limit. The separate ensemble service is ready for deployment once private, build-accessible artifact storage is configured. The public baseline stays available during setup.

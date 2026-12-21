@@ -99,3 +99,7 @@ python -m uvicorn deployment.space.app:app --host 127.0.0.1 --port 7860
 Open `http://127.0.0.1:7860/` for the form or `/docs` for the API. [Demo source and configuration](deployment/space/README.md)
 
 The live service uses Render Free with `deployment/space/` as its root. The fitted model is supplied at runtime, outside Git. [Render web services](https://render.com/docs/web-services)
+
+### Try the full ensemble locally
+
+The [history-aware ensemble demo](deployment/ensemble/README.md) accepts a fictional payment and strictly earlier transactions. It rebuilds history features with the frozen model’s training vocabularies. The public Render link above still serves the two-input baseline.
