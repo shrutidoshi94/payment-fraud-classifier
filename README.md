@@ -2,6 +2,8 @@
 
 I built a model that ranks online payments by fraud risk so a review team can investigate the riskiest ones first. The IEEE-CIS dataset contains **590,540 labeled payments**, with **3.50%** labeled as fraud. I used chronological validation and built history features from earlier training transactions to approximate live scoring.
 
+[Open the live demo](https://payment-fraud-classifier.onrender.com/) · [Interactive API docs](https://payment-fraud-classifier.onrender.com/docs)
+
 ## What the model achieved
 
 | Frozen holdout result | What it means |
@@ -63,11 +65,30 @@ python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
 
 ## Try the scoring demo
 
-[Open the live demo](https://payment-fraud-classifier.onrender.com/) · [Interactive API docs](https://payment-fraud-classifier.onrender.com/docs)
+The hosted demo uses the amount-and-product logistic regression baseline from notebook 001. The evaluated ensemble requires transaction, identity, and history features. Use fictional payment details. The first request may take longer after the service has been idle.
 
-The first request may take longer after the Render Free service has been idle.
+### Call the live API
 
-The [FastAPI demo](deployment/space/README.md) uses the amount-and-product logistic baseline from notebook 001. The evaluated ensemble requires additional transaction, identity, and history features. Enter a fictional payment on the form or send up to 100 samples to `POST /predict`.
+Send up to 100 samples to `POST /predict`.
+
+```sh
+curl -X POST https://payment-fraud-classifier.onrender.com/predict \
+  -H 'Content-Type: application/json' \
+  -d '{"payments":[{"amount":125,"product_code":"W"}]}'
+```
+
+Verified response for this sample, rounded to six decimals:
+
+```json
+{
+  "model": "ieee-cis-logistic-baseline-v1",
+  "predictions": [{"fraud_score": 0.019776}]
+}
+```
+
+### Run the demo locally
+
+From the environment set up above:
 
 ```sh
 python -m pip install -r deployment/space/requirements.txt
@@ -75,12 +96,6 @@ python -m scripts.export_demo_model
 python -m uvicorn deployment.space.app:app --host 127.0.0.1 --port 7860
 ```
 
-Open `http://127.0.0.1:7860/` for the form or `/docs` for the API.
-
-```sh
-curl -X POST http://127.0.0.1:7860/predict \
-  -H 'Content-Type: application/json' \
-  -d '{"payments":[{"amount":125,"product_code":"W"}]}'
-```
+Open `http://127.0.0.1:7860/` for the form or `/docs` for the API. [Demo source and configuration](deployment/space/README.md)
 
 The live service uses Render Free with `deployment/space/` as its root. The fitted model is supplied at runtime, outside Git. [Render web services](https://render.com/docs/web-services)

@@ -110,3 +110,4 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Deployed the existing FastAPI baseline at [payment-fraud-classifier.onrender.com](https://payment-fraud-classifier.onrender.com/) as a Python web service with the Free compute plan. Render installs dependencies from `deployment/space/requirements.txt`, starts Uvicorn on `$PORT`, and checks `/health`. The exported coefficients are supplied as a runtime file outside Git.
 - Verified the public form, API docs, and health check over HTTP. The hosted `POST /predict` returned `0.01977627070317063` for the fictional amount `125` and product code `W`, matching the local result. Linked the demo from the README.
+- Moved the live demo and API documentation links near the top of the README and added a hosted API example. Retested the example over HTTPS and verified the documented response. For future demo changes, verify the public endpoint before updating the example.
