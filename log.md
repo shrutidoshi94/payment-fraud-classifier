@@ -130,4 +130,4 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 ## Ensemble form inputs
 
-- Replaced the browser JSON editor with labeled payment fields, per-field help, and removable prior-payment rows. Added character, length, range, duplicate-ID, and earlier-timestamp checks while preserving the JSON API. Checked JavaScript syntax and ran all 30 tests. Verify the public form and prediction after Render rebuilds.
+- Replaced the browser JSON editor with labeled payment fields, per-field help, and removable prior-payment rows. Added character, length, range, duplicate-ID, and earlier-timestamp checks while preserving the JSON API. Checked JavaScript syntax and ran all 30 tests. Verified the deployed form showed field help, accepted decimal amounts, rejected letters in numeric fields and same-time history, and supported adding and removing rows. The live sample returned a 29.17% score. Keep future form changes aligned with the API schema.
