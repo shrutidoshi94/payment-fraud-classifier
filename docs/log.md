@@ -143,3 +143,5 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Moved the evaluation protocol, progress log, and experiment results into `docs/`. Updated the README, contributor instructions, and notebook links to use the new paths.
 - Checked the local links in the affected documentation. Start with the [README](../README.md) for the demo and reproduction steps, and use this folder for future experiment records.
+
+- Removed the redundant Claude Code instructions and updated the contributor workflow. Verified that the workflow points to `AGENTS.md` and that no active documentation references the removed file. Use `AGENTS.md` for future sessions.

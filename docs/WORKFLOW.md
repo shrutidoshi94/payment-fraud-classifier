@@ -35,5 +35,5 @@ End: ask the Builder for a summary, record it in docs/log.md, then commit and pu
 
 ## Tooling options
 - ChatGPT Project: upload AGENTS.md, docs/project.md, docs/agents/*.md as project files; paste the role line per chat.
-- Codex or Claude Code: both read AGENTS.md / CLAUDE.md automatically; run the Reviewer as a separate session or subagent with only the diff.
+- Codex reads [AGENTS.md](../AGENTS.md) automatically. Run the Reviewer as a separate session or subagent with only the diff.
 - Run `make check` locally before committing and pushing.
