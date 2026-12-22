@@ -133,3 +133,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 - Replaced the browser JSON editor with labeled payment fields, per-field help, and removable prior-payment rows. Added character, length, range, duplicate-ID, and earlier-timestamp checks while preserving the JSON API. Checked JavaScript syntax and ran all 30 tests. Verified the deployed form showed field help, accepted decimal amounts, rejected letters in numeric fields and same-time history, and supported adding and removing rows. The live sample returned a 29.17% score. Keep future form changes aligned with the API schema.
 
 - Updated the README with the live ensemble form walkthrough, the verified sample scores, and the field and history rules. Kept the baseline API example in its own section. Keep both demo links and examples aligned with their deployed interfaces.
+
+## Baseline demo retirement
+
+- Suspended the two-input logistic regression service on Render and removed its hosted links and API example from the README. Render confirmed the suspension. The baseline notebook remains available for reproducing the model comparison.
+- Checked that the baseline Hugging Face Space was absent and that the live ensemble health endpoint returned `ieee-cis-frozen-blend-v1`. The ensemble remains the public demo. Verify the ensemble form and API before documenting future deployment changes.
