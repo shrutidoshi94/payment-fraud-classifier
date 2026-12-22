@@ -43,7 +43,7 @@ Fold 2 trains on the first two blocks. Encoders and aggregates are fitted inside
 | [Experiment results](docs/results.md) | Per-fold metrics and links to development notebooks |
 | [Evaluation protocol](docs/project.md) and [progress log](docs/log.md) | Split rules, verification checks, and experiment decisions |
 
-Shared model and split code lives in `src/`, tests in `tests/`, and run utilities in `scripts/`. [Contributor workflow](docs/WORKFLOW.md)
+Shared model and split code lives in `src/`, tests in `tests/`, and run utilities in `scripts/`. [Contributor instructions](AGENTS.md)
 
 ## Reproduce locally
 
@@ -64,8 +64,6 @@ python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
 ```
 
 ## Try the live ensemble
-
-[Open the ensemble form](https://payment-fraud-ensemble.onrender.com/) · [Ensemble API docs](https://payment-fraud-ensemble.onrender.com/docs)
 
 1. Select **Load sample** or enter a fictional transaction ID, elapsed time, amount, and product code. Select **ⓘ** beside any field for its meaning and accepted format.
 2. Use **Add earlier payment** to enter optional history. Leave unknown card, billing region, and day offset codes blank. Every row needs a unique ID, and each history timestamp must precede the payment you want to score.

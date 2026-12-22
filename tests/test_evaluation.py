@@ -12,6 +12,7 @@ def test_review_metrics_use_scores_and_break_ties_by_transaction_id():
     assert metrics["review_precision"] == 1
     assert metrics["review_recall"] == 0.5
     assert metrics["roc_auc"] == 0.625
+    assert metrics["average_precision"] == pytest.approx(7 / 12)
 
 
 def test_duplicate_prediction_ids_fail():

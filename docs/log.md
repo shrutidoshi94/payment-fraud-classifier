@@ -4,7 +4,7 @@
 
 ## Current status
 
-The chronological splits and logistic regression baseline are verified. The frozen holdout evaluation and local submission are complete. The blend scored 0.92384 ROC-AUC. The label counts are recorded below. The first planned model is logistic regression on payment amount and product code, run locally on CPU.
+The frozen LightGBM–XGBoost blend scored 0.92384 ROC-AUC and 0.57773 average precision. The ensemble is live. Use development folds for follow-up experiments and reserve a fresh period for any new final claim.
 
 ## December 18, 2026
 
@@ -41,16 +41,6 @@ The chronological splits and logistic regression baseline are verified. The froz
 - Reran the holdout notebook in a clean kernel with Jupyter nbconvert. Recomputed ROC-AUC and average precision from its saved predictions with `python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv`. Verified the submission has 506,691 rows, aligned IDs, and finite probabilities.
 
 - Completed two-configuration Optuna screens for XGBoost and CatBoost using only the development folds. Both finished below the frozen blend on both folds.
-
-### Next up
-
-- Keep any further work on this holdout exploratory. Any new final claim requires independent validation data.
-
-## Training runs
-
-The development runs are complete. Record per-fold metrics and artifacts in [results.md](results.md).
-
-Update this log after each work session. Use [project.md](project.md) for the evaluation protocol and milestone criteria.
 
 ## Development-only feature ablation
 
@@ -145,3 +135,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 - Checked the local links in the affected documentation. Start with the [README](../README.md) for the demo and reproduction steps, and use this folder for future experiment records.
 
 - Removed the redundant Claude Code instructions and updated the contributor workflow. Verified that the workflow points to `AGENTS.md` and that no active documentation references the removed file. Use `AGENTS.md` for future sessions.
+
+## Repository review
+
+- Removed the separate agent workflow and role prompts. Updated stale setup and deployment text and corrected copied explanations in notebooks 002 and 003. `AGENTS.md` is the contributor guide.
+- Replaced template tests with checks against the feature pipeline and evaluation code. Ruff, 15 project tests, 12 deployment tests, and 77 local documentation links passed. The notebook edits changed only Markdown, so no models were retrained. Use `make check` for future project checks.

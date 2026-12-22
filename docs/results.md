@@ -12,7 +12,7 @@ All reported runs use chronological validation. Final-quarter labels are reserve
 
 ## Development runs
 
-Each row reports a run on one forward-in-time fold. Link each run to its independently executable notebook. Add links to saved configuration and predictions when available.
+Each row reports one chronological validation fold. Run settings are in the linked notebooks.
 
 | Run ID | Model and feature set | Fold | Device | Train ROC-AUC | Validation ROC-AUC | Validation average precision | Recall at top 1% | Runtime | Notebook, artifacts, and outcome |
 |---|---|---|---|---:|---:|---:|---:|---|---|

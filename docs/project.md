@@ -13,9 +13,7 @@ Of the 590,540 labeled payments, 20,663 are marked as fraud (3.50%). Predicting 
 - Set and log a random seed in every experiment, including the baseline and each model or ensemble comparison.
 - Explain each change in plain language. Record what changed, why it might help, and what the results showed so you can defend the decision in an interview. Capture key decisions in the private interview notes outside this checkout.
 
-## Local work and GitHub
-
-Work in the local payment-fraud-classifier checkout. Commit and push coherent changes to GitHub after each verified milestone or experiment. Stage only project files intended for Git. Keep raw competition data, credentials, virtual environments, and generated model artifacts local.
+See [AGENTS.md](../AGENTS.md) for checkout and contribution instructions.
 
 ## Verification and session review
 
@@ -35,7 +33,7 @@ Work in the local payment-fraud-classifier checkout. Commit and push coherent ch
 - [x] **Explainability.** Use SHAP on the selected model for a global summary and a few flagged or missed transactions. Describe which features influenced each prediction. If an ensemble wins, explain its combination rule and identify which constituent model each SHAP plot explains.
 - [x] **Polish.** Write a README with the problem, setup, reproducible training and scoring commands, and verified results. Generate the submission file. An inference API or demo is optional after the reproducible workflow is complete.
 
-Start each session at the first open milestone. Record completed work in [log.md](log.md), measured scores in [results.md](results.md), and plain-language decisions in the private interview notes outside this checkout.
+The initial milestones are complete. Use the development folds for follow-up experiments and reserve an independent period for any new final evaluation. Record completed work in [log.md](log.md), measured scores in [results.md](results.md), and plain-language decisions in the private interview notes outside this checkout.
 
 ## Project structure
 
@@ -53,13 +51,10 @@ Each run notebook must:
 docs/                        Evaluation protocol, progress log, results, and figures
 ieee-fraud-detection-data/    Local input CSVs
 notebooks/                   One independently executable notebook per run
-src/fraud/
-  data.py                    Load tables, join on TransactionID, split by time
-  features.py                Build features with explicit history cutoffs
-  train.py                   Train, score, and save results
-  predict.py                 Score test rows and write a Kaggle submission
-experiments/
-  results.csv                One row per run with scores, settings, and runtime
+src/                         Split, feature, training, and evaluation helpers
+scripts/                     Metric recomputation, policy freezing, and model export
+tests/                       Data and model validation checks
+deployment/                  Scoring apps and deployment tests
 artifacts/                   Generated models and predictions
 ```
 
@@ -74,7 +69,7 @@ Set the data directory and compute device at runtime. Keep the raw CSVs, cached 
 5. **Try to beat it with better history features.** Start with identity coverage and categories, then add card/address frequency, payment velocity, and time since the last payment for grouped card/address keys. For example, count earlier payments for that key within the past day. Try the benchmark's approximate customer identifier and `D`-column transforms as separate experiments. Include an XGBoost run with the original anonymous transaction features, including the V columns, before adding these engineered features. Add each block to that stronger baseline and record the ROC-AUC change on both development folds. Compare scores for payments with and without prior history. Only then tune XGBoost depth, learning rate, and regularization. Follow the model and ensemble sequence below.
 6. **Freeze and evaluate.** Freeze one challenger and the past-only comparator before evaluating the reserved quarter. Fit models on the earlier data and report ROC-AUC, average precision, review-budget recall, and results by time window. Use development folds for later experiments and reserve independent data for any new final claim. Refit on all labeled data to generate test predictions.
 
-**Time rule for the primary comparison.** Fit encodings and aggregations on the training portion of each fold. For history features, use only training transactions that precede the row being scored. Exclude the current row and rows with the same timestamp unless their order is known. Start with history features that use amounts and counts. Historical fraud labels would require knowing when those labels became available, which is harder to establish from the CSVs.
+**Time rule for the primary comparison.** Fit encodings and aggregations on the training portion of each fold. For history features, use only training transactions that precede the row being scored. Exclude the current row and rows with the same timestamp. Start with history features that use amounts and counts. Historical fraud labels would require knowing when those labels became available, which is harder to establish from the CSVs.
 
 ## Model and ensemble sequence
 
@@ -108,9 +103,3 @@ The 0.03 gap is a review trigger and the 0.002 fold tolerance is a promotion thr
 | Modal GPU | Repeatable training jobs from the repo, with explicit GPU choice and persisted artifacts | Use it if Kaggle limits become a bottleneck or we need repeatable remote runs. Start with a single L4, pinned dependencies, a volume for inputs and outputs, and an explicit timeout. Verify competition data terms before uploading inputs. Estimate GPU, CPU, memory, and storage costs from a short run and agree on a spend limit before launching a paid sweep. [GPU docs](https://modal.com/docs/guide/gpu) · [Volumes](https://modal.com/docs/guide/volumes) · [Pricing](https://modal.com/pricing) |
 
 For a compatible recent XGBoost build, use `tree_method="hist"` and switch between `device="cpu"` and `device="cuda"`. Check the installed XGBoost version and CUDA requirements first. Run the same fold and feature matrix once on CPU and once on the cloud GPU. Record preprocessing time, fit time, total runtime, and scores. A GPU speeds up supported training operations. Our pandas CSV loading, joins, and feature generation still run on CPU, so measure those separately before deciding whether to move more work. [XGBoost GPU support](https://xgboost.readthedocs.io/en/stable/gpu/)
-
-## First work session
-
-- Check the baseline inputs, save the benchmark holdout IDs and chronological development folds, and verify the split boundaries.
-- Before fitting, write down why amount or product code might help. Fit logistic regression locally and record the seed, training and validation ROC-AUC, and average precision.
-- Add the run to [results.md](results.md) and explain what the scores suggest in plain language.
