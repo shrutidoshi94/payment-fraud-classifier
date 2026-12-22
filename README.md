@@ -63,11 +63,23 @@ Run notebook **009** from a clean kernel to generate the holdout predictions and
 python scripts/recompute_metrics.py artifacts/009/holdout_predictions.csv
 ```
 
-## Try the scoring demo
+## Try the live scoring demos
 
-The hosted demo uses the amount-and-product logistic regression baseline from notebook 001. The evaluated ensemble requires transaction, identity, and history features. Use fictional payment details. The first request may take longer after the service has been idle.
+### History-aware ensemble
 
-### Call the live API
+[Open the ensemble form](https://payment-fraud-ensemble.onrender.com/) · [Ensemble API docs](https://payment-fraud-ensemble.onrender.com/docs)
+
+1. Select **Load sample** or enter a fictional transaction ID, elapsed time, amount, and product code. Select **ⓘ** beside any field for its meaning and accepted format.
+2. Use **Add earlier payment** to enter optional history. Leave unknown card, billing region, and day offset codes blank. Every row needs a unique ID, and each history timestamp must precede the payment you want to score.
+3. Select **Score payment**. The built-in example returns **29.17%** with its earlier payment and **27.53%** if you remove that history row.
+
+The form checks numeric formats, digit counts, amount ranges, product codes, and timestamp order. Programmatic clients can still use the JSON API. [Local ensemble setup](deployment/ensemble/README.md)
+
+### Two-input baseline
+
+The [baseline demo](https://payment-fraud-classifier.onrender.com/) uses the amount-and-product logistic regression baseline from notebook 001. The evaluated ensemble requires transaction, identity, and history features. Use fictional payment details. The first request may take longer after the service has been idle.
+
+#### Call the baseline API
 
 Send up to 100 samples to `POST /predict`.
 
@@ -86,7 +98,7 @@ Verified response for this sample, rounded to six decimals:
 }
 ```
 
-### Run the demo locally
+#### Run the baseline locally
 
 From the environment set up above:
 
@@ -99,9 +111,3 @@ python -m uvicorn deployment.space.app:app --host 127.0.0.1 --port 7860
 Open `http://127.0.0.1:7860/` for the form or `/docs` for the API. [Demo source and configuration](deployment/space/README.md)
 
 The live service uses Render Free with `deployment/space/` as its root. The fitted model is supplied at runtime, outside Git. [Render web services](https://render.com/docs/web-services)
-
-### Try the full ensemble
-
-The [live ensemble](https://payment-fraud-ensemble.onrender.com/) accepts fictional payments with strictly earlier transaction history. It builds history features from the supplied rows and uses frozen, training-fitted category vocabularies and frequencies. The built-in sample returned a **29.17%** score with one earlier payment and **27.53%** without history. The live endpoint rejects history at or after the payment timestamp.
-
-See the [ensemble setup](deployment/ensemble/README.md) for local reproduction and hosting details.
