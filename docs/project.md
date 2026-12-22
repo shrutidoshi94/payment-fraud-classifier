@@ -39,7 +39,7 @@ Start each session at the first open milestone. Record completed work in [log.md
 
 ## Project structure
 
-Use the [standalone EDA notebook](notebooks/000_exploratory_data_analysis.ipynb) for the verified writeup. Every experiment run gets its own independently executable notebook under `notebooks/`, named with its run ID and a short description, such as `001_logistic_regression.ipynb`. A run can evaluate both development folds, with each fold logged separately. A rerun that verifies the same experiment uses the same notebook. A change to the experiment gets a new run ID and notebook.
+Use the [standalone EDA notebook](../notebooks/000_exploratory_data_analysis.ipynb) for the verified writeup. Every experiment run gets its own independently executable notebook under `notebooks/`, named with its run ID and a short description, such as `001_logistic_regression.ipynb`. A run can evaluate both development folds, with each fold logged separately. A rerun that verifies the same experiment uses the same notebook. A change to the experiment gets a new run ID and notebook.
 
 Each run notebook must:
 
@@ -50,8 +50,8 @@ Each run notebook must:
 - Save the verified outputs for readers and link the notebook from [results.md](results.md). Reusable scripts and cloud launchers can support execution while each run keeps its own notebook.
 
 ```text
-project.md                   Learning plan and evaluation protocol
-ieee-fraud-detection-data/    Local input CSVs and current EDA notebook
+docs/                        Evaluation protocol, progress log, results, and figures
+ieee-fraud-detection-data/    Local input CSVs
 notebooks/                   One independently executable notebook per run
 src/fraud/
   data.py                    Load tables, join on TransactionID, split by time

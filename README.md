@@ -40,8 +40,8 @@ Fold 2 trains on the first two blocks. Encoders and aggregates are fitted inside
 | [Data exploration](notebooks/000_exploratory_data_analysis.ipynb) | Charts for fraud prevalence, time drift, identity coverage, and missingness |
 | [First model](notebooks/001_logistic_regression.ipynb) | A small reproducible baseline and precision–recall curves |
 | [Final evaluation](notebooks/009_frozen_holdout.ipynb) | Holdout metrics, review thresholds, calibration, and Tree SHAP |
-| [Experiment results](results.md) | Per-fold metrics and links to development notebooks |
-| [Evaluation protocol](project.md) and [progress log](log.md) | Split rules, verification checks, and experiment decisions |
+| [Experiment results](docs/results.md) | Per-fold metrics and links to development notebooks |
+| [Evaluation protocol](docs/project.md) and [progress log](docs/log.md) | Split rules, verification checks, and experiment decisions |
 
 Shared model and split code lives in `src/`, tests in `tests/`, and run utilities in `scripts/`. [Contributor workflow](docs/WORKFLOW.md)
 

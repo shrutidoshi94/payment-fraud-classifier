@@ -17,24 +17,24 @@ The chronological splits and logistic regression baseline are verified. The froz
 
 - Installed Kaggle CLI 2.2.5 with uv and verified that `uv tool run --offline kaggle competitions files ieee-fraud-detection` lists all five competition files.
 
-- Executed [the standalone EDA notebook](notebooks/000_exploratory_data_analysis.ipynb) from a fresh kernel with Jupyter nbconvert. Dataset checks passed and the notebook saved three charts with written findings.
+- Executed [the standalone EDA notebook](../notebooks/000_exploratory_data_analysis.ipynb) from a fresh kernel with Jupyter nbconvert. Dataset checks passed and the notebook saved three charts with written findings.
 
 - Verified the exact benchmark final-quarter split (442,905 training rows and 147,635 holdout rows) and both chronological development folds.
-- Executed the [logistic regression baseline](notebooks/001_logistic_regression.ipynb) from a clean kernel. Validation ROC-AUC was 0.7252 and 0.7643 across the two folds.
+- Executed the [logistic regression baseline](../notebooks/001_logistic_regression.ipynb) from a clean kernel. Validation ROC-AUC was 0.7252 and 0.7643 across the two folds.
 
 - Executed two-feature XGBoost and the 700-tree LightGBM history run on both chronological folds. LightGBM reached 0.9061 and 0.9319 ROC-AUC, with a fit gap above the review threshold on both.
 
-- Ran [a chronological stacking experiment](notebooks/010_basic_stacking.ipynb) on the two-feature models. The stack did not beat XGBoost on the first fold and was effectively tied with averaging on the second.
+- Ran [a chronological stacking experiment](../notebooks/010_basic_stacking.ipynb) on the two-feature models. The stack did not beat XGBoost on the first fold and was effectively tied with averaging on the second.
 
-- Executed the lean [CatBoost history run](notebooks/006_catboost_history.ipynb). It scored 0.8654 and 0.8975 ROC-AUC on the two folds.
+- Executed the lean [CatBoost history run](../notebooks/006_catboost_history.ipynb). It scored 0.8654 and 0.8975 ROC-AUC on the two folds.
 
-- Executed [XGBoost with transaction and history features](notebooks/004_xgboost_history.ipynb). Its development ROC-AUC was 0.8888 and 0.9160, below LightGBM on both folds.
+- Executed [XGBoost with transaction and history features](../notebooks/004_xgboost_history.ipynb). Its development ROC-AUC was 0.8888 and 0.9160, below LightGBM on both folds.
 
-- Completed a [two-configuration LightGBM Optuna screen](notebooks/008_lightgbm_uid_optuna.ipynb) with a customer proxy. Its best lean recipe improved the train–validation gaps and lost ROC-AUC against the larger LightGBM on both folds.
+- Completed a [two-configuration LightGBM Optuna screen](../notebooks/008_lightgbm_uid_optuna.ipynb) with a customer proxy. Its best lean recipe improved the train–validation gaps and lost ROC-AUC against the larger LightGBM on both folds.
 
-- Ran the lean [raw-feature XGBoost experiment](notebooks/003_xgboost_raw.ipynb). It scored 0.8778 and 0.9066 ROC-AUC. The raw and history runs used different tree settings, so this does not isolate the effect of feature engineering.
+- Ran the lean [raw-feature XGBoost experiment](../notebooks/003_xgboost_raw.ipynb). It scored 0.8778 and 0.9066 ROC-AUC. The raw and history runs used different tree settings, so this does not isolate the effect of feature engineering.
 
-- Verified the [past-only benchmark-inspired XGBoost](notebooks/007_benchmark_history.ipynb) on both folds. The equal-weight average of this run and LightGBM improved development ROC-AUC on both folds, so the blend was frozen for evaluation.
+- Verified the [past-only benchmark-inspired XGBoost](../notebooks/007_benchmark_history.ipynb) on both folds. The equal-weight average of this run and LightGBM improved development ROC-AUC on both folds, so the blend was frozen for evaluation.
 
 - Evaluated the frozen blend once on 147,635 benchmark holdout payments. It scored 0.923843682012743 ROC-AUC versus 0.916371239399748 for the past-only comparator.
 
@@ -54,43 +54,43 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 ## Development-only feature ablation
 
-- Ran [notebook 013](notebooks/013_feature_ablation.ipynb) from a clean kernel and verified all ten fold/variant outputs. Every ablated block changed ROC-AUC in opposite directions across folds. The final holdout labels were excluded from this experiment.
+- Ran [notebook 013](../notebooks/013_feature_ablation.ipynb) from a clean kernel and verified all ten fold/variant outputs. Every ablated block changed ROC-AUC in opposite directions across folds. The final holdout labels were excluded from this experiment.
 
 ## Development-only drift and recency check
 
-- Executed [notebook 014](notebooks/014_recency_and_drift.ipynb) from a fresh kernel. Verified the policies used identical validation IDs and labels. The 60-day training window lowered ROC-AUC in both periods. A 30-day weight half-life helped only the later period.
+- Executed [notebook 014](../notebooks/014_recency_and_drift.ipynb) from a fresh kernel. Verified the policies used identical validation IDs and labels. The 60-day training window lowered ROC-AUC in both periods. A 30-day weight half-life helped only the later period.
 
 ## Development-only customer-history routing
 
-- Ran [notebook 015](notebooks/015_customer_history_routing.ipynb) in a clean kernel. Verified that its shared control exactly reproduced run 014 and that both policies scored identical validation IDs. The seen specialist improved its own cohort, while the combined ranking declined on both folds.
+- Ran [notebook 015](../notebooks/015_customer_history_routing.ipynb) in a clean kernel. Verified that its shared control exactly reproduced run 014 and that both policies scored identical validation IDs. The seen specialist improved its own cohort, while the combined ranking declined on both folds.
 
 ## Development-only hybrid routing and calibration
 
-- Executed [notebook 016](notebooks/016_calibrated_history_hybrid.ipynb) from a clean kernel. Verified validation IDs, shared scores, and raw hybrid scores against run 015. The calibrated hybrid beat the shared LightGBM on both folds while the frozen blend retained the highest ROC-AUC.
+- Executed [notebook 016](../notebooks/016_calibrated_history_hybrid.ipynb) from a clean kernel. Verified validation IDs, shared scores, and raw hybrid scores against run 015. The calibrated hybrid beat the shared LightGBM on both folds while the frozen blend retained the highest ROC-AUC.
 
 ## Development-only blend component swap
 
-- Executed [notebook 017](notebooks/017_blend_component_swap.ipynb) in a fresh kernel using verified saved development predictions. Reproduced the original blend ROC-AUC on both folds. Replacing LightGBM with the calibrated hybrid lowered ROC-AUC and average precision on both folds.
+- Executed [notebook 017](../notebooks/017_blend_component_swap.ipynb) in a fresh kernel using verified saved development predictions. Reproduced the original blend ROC-AUC on both folds. Replacing LightGBM with the calibrated hybrid lowered ROC-AUC and average precision on both folds.
 
 ## Development-only matched-capacity hybrid blend
 
-- Ran [notebook 018](notebooks/018_matched_capacity_hybrid_blend.ipynb) in a clean kernel, training the 700-tree specialist and earlier calibration models. Verified both folds reproduce the original blend and use identical transaction IDs, labels, and XGBoost scores. The calibrated replacement improved average precision on both folds with mixed ROC-AUC changes.
+- Ran [notebook 018](../notebooks/018_matched_capacity_hybrid_blend.ipynb) in a clean kernel, training the 700-tree specialist and earlier calibration models. Verified both folds reproduce the original blend and use identical transaction IDs, labels, and XGBoost scores. The calibrated replacement improved average precision on both folds with mixed ROC-AUC changes.
 
 ## Development-only three-component blend
 
-- Executed [notebook 019](notebooks/019_tuned_three_component_blend.ipynb) from a clean kernel. Fitted the component recipes on earlier data and selected one weight vector before both development validation periods. Independently verified the saved blend formulas and exact comparison IDs. Average precision improved on both development folds and ROC-AUC fell slightly on both.
+- Executed [notebook 019](../notebooks/019_tuned_three_component_blend.ipynb) from a clean kernel. Fitted the component recipes on earlier data and selected one weight vector before both development validation periods. Independently verified the saved blend formulas and exact comparison IDs. Average precision improved on both development folds and ROC-AUC fell slightly on both.
 
 ## Development-only fine blend grid
 
-- Executed [notebook 020](notebooks/020_fine_blend_weight_grid.ipynb) in a clean kernel. Selected 40/40/20 using the earlier window and verified the exact scores and matching transaction IDs on both development folds. ROC-AUC and average precision improved in both periods.
+- Executed [notebook 020](../notebooks/020_fine_blend_weight_grid.ipynb) in a clean kernel. Selected 40/40/20 using the earlier window and verified the exact scores and matching transaction IDs on both development folds. ROC-AUC and average precision improved in both periods.
 
 ## Development-only expanded blend grid
 
-- Executed [notebook 021](notebooks/021_expanded_blend_weight_grid.ipynb) in a fresh kernel. The earlier-data grid selected 35/35/30. Verified the frozen formula and exact transaction alignment. Average precision improved relative to 40/40/20 while ROC-AUC declined slightly on both folds.
+- Executed [notebook 021](../notebooks/021_expanded_blend_weight_grid.ipynb) in a fresh kernel. The earlier-data grid selected 35/35/30. Verified the frozen formula and exact transaction alignment. Average precision improved relative to 40/40/20 while ROC-AUC declined slightly on both folds.
 
 ## Development-only fine blend grid with a ROC-AUC floor
 
-- Executed [notebook 022](notebooks/022_auc_floor_blend_grid.ipynb) in a fresh kernel. The earlier tuning window selected 34.75/35.25/30 under the 40/40/20 ROC-AUC floor. Verified the saved formulas and matching IDs. The selection improved average precision but lost a small amount of ROC-AUC on both development folds.
+- Executed [notebook 022](../notebooks/022_auc_floor_blend_grid.ipynb) in a fresh kernel. The earlier tuning window selected 34.75/35.25/30 under the 40/40/20 ROC-AUC floor. Verified the saved formulas and matching IDs. The selection improved average precision but lost a small amount of ROC-AUC on both development folds.
 
 ## Forward-in-time repository cleanup
 
@@ -138,3 +138,8 @@ Update this log after each work session. Use [project.md](project.md) for the ev
 
 - Suspended the two-input logistic regression service on Render and removed its hosted links and API example from the README. Render confirmed the suspension. The baseline notebook remains available for reproducing the model comparison.
 - Checked that the baseline Hugging Face Space was absent and that the live ensemble health endpoint returned `ieee-cis-frozen-blend-v1`. The ensemble remains the public demo. Verify the ensemble form and API before documenting future deployment changes.
+
+## Repository organization
+
+- Moved the evaluation protocol, progress log, and experiment results into `docs/`. Updated the README, contributor instructions, and notebook links to use the new paths.
+- Checked the local links in the affected documentation. Start with the [README](../README.md) for the demo and reproduction steps, and use this folder for future experiment records.

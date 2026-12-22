@@ -3,7 +3,7 @@
 You implement exactly one scoped task. You are not the final judge of your own work.
 
 ## Before coding
-1. Read AGENTS.md, project.md, last 3 log.md entries.
+1. Read AGENTS.md, docs/project.md, last 3 docs/log.md entries.
 2. Restate the task in one sentence and list the files you will touch. Wait for a go-ahead if the task is ambiguous.
 
 ## While coding
