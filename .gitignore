@@ -7,4 +7,3 @@ __pycache__/
 kaggle.json
 /ieee-fraud-detection-data/*.csv
 /artifacts/
-/deployment/space/model.json

@@ -140,3 +140,8 @@ The frozen LightGBM–XGBoost blend scored 0.92384 ROC-AUC and 0.57773 average p
 
 - Removed the separate agent workflow and role prompts. Updated stale setup and deployment text and corrected copied explanations in notebooks 002 and 003. `AGENTS.md` is the contributor guide.
 - Replaced template tests with checks against the feature pipeline and evaluation code. Ruff, 15 project tests, 12 deployment tests, and 77 local documentation links passed. The notebook edits changed only Markdown, so no models were retrained. Use `make check` for future project checks.
+
+## Retired baseline deployment files
+
+- Removed the retired logistic regression app, its model exporter, and its deployment tests. Kept [notebook 001](../notebooks/001_logistic_regression.ipynb) and its comparison results.
+- Moved the FastAPI and Uvicorn requirements into the ensemble's own dependency file so its Render build can run independently. Verified with `make check` and `pytest -q deployment` after installing from the ensemble requirements. Ruff and all 20 tests passed. Use the [ensemble deployment guide](../deployment/ensemble/README.md) for future serving changes.
